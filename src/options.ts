@@ -3,6 +3,9 @@ import { DEFAULT_LABEL_PROPERTIES } from './builder/entityBuilder.ts'
 import { ns } from './namespaces.ts'
 import rdf from './rdf-ext.ts'
 import type { BuilderOptions } from './types.ts'
+import { DEFAULT_FEATURES, isFeature } from './rich/features.ts'
+import { DEFAULT_MARKDOWN_DATATYPES } from './rich/formats.ts'
+import type { FormatOptions } from './rich/formats.ts'
 
 /**
  * The options exposed by the web component.
@@ -19,6 +22,14 @@ export interface WebComponentOptions {
   simplifiedMode?: boolean
   /** Properties to display first, as IRIs, prefixed names (e.g. `schema:name`) or RDF/JS terms */
   propertyOrder?: Array<string | Term>
+  /** Render some literals as Markdown */
+  renderMarkdown?: boolean
+  /** Datatypes of the literals to render as Markdown (`*` for any datatype) */
+  markdownDatatypes?: Array<string | Term>
+  /** Properties whose literal values are rendered as Markdown */
+  markdownProperties?: Array<string | Term>
+  /** Kinds of Markdown items to render (see FEATURES) */
+  markdownFeatures?: string[]
 }
 
 /**
@@ -47,6 +58,24 @@ function boolean (value: unknown, defaultValue: boolean): boolean {
   }
 }
 
+function formatOptions (
+  enabled: boolean | undefined,
+  datatypes: Array<string | Term> | undefined,
+  properties: Array<string | Term> | undefined,
+  features: string[] | undefined,
+  defaultDatatypes: Term[]
+): FormatOptions {
+  return {
+    enabled: boolean(enabled, false),
+    datatypes: datatypes
+      ? datatypes.filter(datatype => datatype !== '*').map(toTerm)
+      : defaultDatatypes,
+    anyDatatype: datatypes?.includes('*') ?? false,
+    properties: (properties ?? []).map(toTerm),
+    features: features ? features.filter(isFeature) : DEFAULT_FEATURES
+  }
+}
+
 function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderOptions> {
   const preferredLanguages = webComponent.preferredLanguages ??
     ['en', 'fr', 'de', 'it']
@@ -64,6 +93,8 @@ function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderO
     showImages: boolean(webComponent.showImages, false),
     simplifiedMode: boolean(webComponent.simplifiedMode, false),
     propertyOrder: (webComponent.propertyOrder ?? []).map(toTerm),
+    markdown: formatOptions(webComponent.renderMarkdown, webComponent.markdownDatatypes,
+      webComponent.markdownProperties, webComponent.markdownFeatures, DEFAULT_MARKDOWN_DATATYPES),
 
     // The following are specific properties not intended to be exposed by the Web component
     ignoreProperties: webComponent.simplifiedMode

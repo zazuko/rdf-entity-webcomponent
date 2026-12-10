@@ -2,6 +2,7 @@ import type { DatasetCore, Term } from '@rdfjs/types'
 import type { AnyPointer, GraphPointer } from 'clownface'
 import type TermMap from '@rdfjs/term-map'
 import type TermSet from '@rdfjs/term-set'
+import type { FormatOptions } from './rich/formats.ts'
 
 /**
  * A value split into a vocabulary prefix (when known) and a local name,
@@ -71,6 +72,8 @@ export interface BuilderOptions {
    * The other properties are displayed after them, in the default order.
    */
   propertyOrder?: Term[]
+  /** Render some literals as Markdown (disabled by default) */
+  markdown?: FormatOptions
   maxLevel?: number
   preferredLanguages: string[]
   highlightLanguage?: string
@@ -80,6 +83,8 @@ export interface BuilderOptions {
   /** Returns how a term should be rendered (e.g. `'Image'`), or `undefined` */
   renderAs: (cf: GraphPointer, options: BuilderOptions, context: BuilderContext) => string | undefined
 }
+
+export type { FormatOptions }
 
 export interface RenderContext {
   anchorFor: TermMap<Term, string>

@@ -4,6 +4,8 @@ import { DEFAULT_LABEL_PROPERTIES } from '../src/builder/entityBuilder.ts'
 import { ns } from '../src/namespaces.ts'
 import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions, toTerm } from '../src/options.ts'
 import rdf from '../src/rdf-ext.ts'
+import { DEFAULT_FEATURES } from '../src/rich/features.ts'
+import { DEFAULT_MARKDOWN_DATATYPES } from '../src/rich/formats.ts'
 
 describe('getBuilderOptions', () => {
   it('has defaults', () => {
@@ -65,5 +67,35 @@ describe('toTerm', () => {
     const { propertyOrder } = getBuilderOptions({ propertyOrder: ['schema:name', 'http://example.org/p'] })
     assert.deepEqual(propertyOrder?.map(term => term.value), [ns.schema.name.value, 'http://example.org/p'])
     assert.deepEqual(DEFAULT_BUILDER_OPTIONS.propertyOrder, [])
+  })
+})
+
+describe('Markdown options', () => {
+  it('are disabled by default, with the well-known datatypes and basic features', () => {
+    const { markdown } = DEFAULT_BUILDER_OPTIONS
+    assert.equal(markdown?.enabled, false)
+    assert.equal(markdown?.datatypes, DEFAULT_MARKDOWN_DATATYPES)
+    assert.equal(markdown?.anyDatatype, false)
+    assert.deepEqual(markdown?.properties, [])
+    assert.deepEqual(markdown?.features, DEFAULT_FEATURES)
+  })
+
+  it('can be configured', () => {
+    const { markdown } = getBuilderOptions({
+      renderMarkdown: true,
+      markdownDatatypes: ['http://example.org/md'],
+      markdownProperties: ['schema:description'],
+      markdownFeatures: ['strong', 'image', 'unknown']
+    })
+    assert.equal(markdown?.enabled, true)
+    assert.deepEqual(markdown?.datatypes.map(t => t.value), ['http://example.org/md'])
+    assert.deepEqual(markdown?.properties.map(t => t.value), [ns.schema.description.value])
+    assert.deepEqual(markdown?.features, ['strong', 'image'])
+  })
+
+  it('accepts * for any datatype', () => {
+    const { markdown } = getBuilderOptions({ renderMarkdown: true, markdownDatatypes: ['*'] })
+    assert.equal(markdown?.anyDatatype, true)
+    assert.deepEqual(markdown?.datatypes, [])
   })
 })

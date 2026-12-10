@@ -49,6 +49,14 @@ export class RdfEntity extends LitElement {
   declare simplifiedMode: boolean
   /** Properties to display first, in this order (IRIs, prefixed names or RDF/JS terms) */
   declare propertyOrder: Array<string | Term>
+  /** Render some literals as Markdown */
+  declare renderMarkdown: boolean
+  /** Datatypes of the literals to render as Markdown (`*` for any datatype) */
+  declare markdownDatatypes: Array<string | Term> | undefined
+  /** Properties whose literal values are rendered as Markdown */
+  declare markdownProperties: Array<string | Term> | undefined
+  /** Kinds of Markdown items to render */
+  declare markdownFeatures: string[] | undefined
 
   private _dataset: DatasetCore | undefined
   private _terms: Term[] | undefined
@@ -170,6 +178,48 @@ export class RdfEntity extends LitElement {
     .img-container img {
       max-width: 200px;
     }
+
+    /* Rich literals (Markdown, …) */
+    .rich > :first-child {
+      margin-top: 0;
+    }
+
+    .rich > :last-child {
+      margin-bottom: 0;
+    }
+
+    .rich p, .rich pre, .rich blockquote, .rich table {
+      margin: 0 0 0.5rem;
+    }
+
+    .rich ul, .rich ol {
+      display: block;
+      list-style: revert;
+      padding-left: 1.5rem;
+    }
+
+    .rich pre {
+      white-space: pre-wrap;
+    }
+
+    .rich blockquote {
+      padding-left: 0.5rem;
+      border-left: 3px solid var(--border);
+      color: var(--metadata);
+    }
+
+    .rich img {
+      max-width: 200px;
+    }
+
+    .rich table {
+      border-collapse: collapse;
+    }
+
+    .rich th, .rich td {
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+    }
   `
 
   constructor () {
@@ -219,6 +269,16 @@ export class RdfEntity extends LitElement {
         attribute: 'property-order',
         required: false,
         converter: { fromAttribute: parseList }
+      },
+      renderMarkdown: { type: Boolean, attribute: 'render-markdown', required: false },
+      markdownDatatypes: {
+        type: Array, attribute: 'markdown-datatypes', required: false, converter: { fromAttribute: parseList }
+      },
+      markdownProperties: {
+        type: Array, attribute: 'markdown-properties', required: false, converter: { fromAttribute: parseList }
+      },
+      markdownFeatures: {
+        type: Array, attribute: 'markdown-features', required: false, converter: { fromAttribute: parseList }
       }
     }
   }
