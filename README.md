@@ -25,8 +25,8 @@ Alternatively, one can directly specify turtle in the tag
 ## Run the examples
 
 ```
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 See the [examples](./examples) folder for details
