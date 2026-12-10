@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import rdf from '../src/rdf-ext.js'
-import { createEntity } from '../src/builder/entityBuilder.js'
-import { toClownface } from './support/serialization.js'
-import { assertEntity } from './support/assertEntity.js'
-import { battery } from './battery.js'
+import rdf from '../src/rdf-ext.ts'
+import { createEntity } from '../src/builder/entityBuilder.ts'
+import { toClownface } from './support/serialization.ts'
+import { assertEntity } from './support/assertEntity.ts'
+import { battery } from './battery.ts'
 
 describe('entityBuilder', () => {
   it('should be a function', () => {

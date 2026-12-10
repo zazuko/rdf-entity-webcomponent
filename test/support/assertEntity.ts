@@ -6,7 +6,7 @@ const TERM_TYPES = ['BlankNode', 'NamedNode', 'Literal']
  * Asserts that a value produced by the entity builder has the expected shape,
  * recursively checking rows, their properties and values, and types.
  */
-function assertEntity (entity, path = 'entity') {
+function assertEntity (entity: any, path = 'entity'): void {
   assert.equal(typeof entity, 'object', `${path} should be an object`)
   assert.ok(entity.term, `${path}.term is required`)
   assert.ok(TERM_TYPES.includes(entity.term.termType),
@@ -26,7 +26,7 @@ function assertEntity (entity, path = 'entity') {
 
   if (entity.rows !== undefined) {
     assert.ok(Array.isArray(entity.rows), `${path}.rows should be an array`)
-    entity.rows.forEach((row, i) => {
+    entity.rows.forEach((row: any, i: number) => {
       const rowPath = `${path}.rows[${i}]`
       if (row.renderAs !== undefined) {
         assert.equal(typeof row.renderAs, 'string',
@@ -36,14 +36,14 @@ function assertEntity (entity, path = 'entity') {
         `${rowPath}.properties should be an array`)
       assert.ok(Array.isArray(row.values),
         `${rowPath}.values should be an array`)
-      row.properties.forEach((p, j) => assertEntity(p, `${rowPath}.properties[${j}]`))
-      row.values.forEach((v, j) => assertEntity(v, `${rowPath}.values[${j}]`))
+      row.properties.forEach((p: unknown, j: number) => assertEntity(p, `${rowPath}.properties[${j}]`))
+      row.values.forEach((v: unknown, j: number) => assertEntity(v, `${rowPath}.values[${j}]`))
     })
   }
 
   if (entity.types !== undefined) {
     assert.ok(Array.isArray(entity.types), `${path}.types should be an array`)
-    entity.types.forEach((t, i) => assertEntity(t, `${path}.types[${i}]`))
+    entity.types.forEach((t: unknown, i: number) => assertEntity(t, `${path}.types[${i}]`))
   }
 }
 

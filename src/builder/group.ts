@@ -1,6 +1,10 @@
-import rdf from '../rdf-ext.js'
+import type TermSet from '@rdfjs/term-set'
+import rdf from '../rdf-ext.ts'
+import type { BuilderOptions, Row } from '../types.ts'
 
-function groupRows (rows, options) {
+type GroupOptions = Pick<BuilderOptions, 'groupValuesByProperty' | 'groupPropertiesByValue'>
+
+function groupRows (rows: Row[], options: GroupOptions): Row[] {
   // Already grouped by property. If groupValuesByProperty is false, expand.
   const byProperty = options.groupValuesByProperty
     ? rows
@@ -15,12 +19,12 @@ function groupRows (rows, options) {
     : byProperty
 }
 
-function _groupByValue (rows) {
-  const rowsByObject = new Map()
-  const eqSet = (a, b) => a.size === b.size &&
+function _groupByValue (rows: Row[]): Row[] {
+  const rowsByObject = new Map<TermSet, Row>()
+  const eqSet = (a: TermSet, b: TermSet) => a.size === b.size &&
     [...a].every(value => b.has(value))
 
-  function hasKey (key1) {
+  function hasKey (key1: TermSet) {
     for (const [key2] of rowsByObject) {
       if (eqSet(key1, key2)) {
         return true
@@ -28,7 +32,7 @@ function _groupByValue (rows) {
     }
   }
 
-  function get (key1) {
+  function get (key1: TermSet) {
     for (const [key2, value] of rowsByObject) {
       if (eqSet(key1, key2)) {
         return value
@@ -38,8 +42,8 @@ function _groupByValue (rows) {
 
   for (const row of rows) {
     const objectTarget = rdf.termSet(row.values.map(value => value.term))
-    if (hasKey(objectTarget)) {
-      const currentTarget = get(objectTarget)
+    const currentTarget = hasKey(objectTarget) ? get(objectTarget) : undefined
+    if (currentTarget) {
       currentTarget.properties = [
         ...currentTarget.properties, ...row.properties]
     } else {

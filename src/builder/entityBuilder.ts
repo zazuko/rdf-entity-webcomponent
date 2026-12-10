@@ -1,15 +1,18 @@
-import { ns } from '../namespaces.js'
-import rdf from '../rdf-ext.js'
-import { groupRows } from './group.js'
-import { getLabel } from './labels.js'
-import { sortRows } from './sort.js'
-import { getTypes } from './types.js'
-import { predicates } from './utils.js'
+import type { GraphPointer } from 'clownface'
+import type { Term } from '@rdfjs/types'
+import { ns } from '../namespaces.ts'
+import rdf from '../rdf-ext.ts'
+import type { BuilderContext, BuilderOptions, EntityModel, Row } from '../types.ts'
+import { groupRows } from './group.ts'
+import { getLabel } from './labels.ts'
+import { sortRows } from './sort.ts'
+import { getTypes } from './types.ts'
+import { predicates } from './utils.ts'
 
-const DEFAULT_LABEL_PROPERTIES = [
+const DEFAULT_LABEL_PROPERTIES: Term[] = [
   ns.foaf.name, ns.skos.prefLabel, ns.schema.name, ns.rdfs.label]
 
-const defaultOptions = {
+const defaultOptions: BuilderOptions = {
   labelProperties: DEFAULT_LABEL_PROPERTIES,
   externalLabels: rdf.clownface({ dataset: rdf.dataset() }),
   ignoreProperties: rdf.termSet([]),
@@ -36,11 +39,14 @@ const defaultOptions = {
   }
 }
 
-function createEntity (cf, options, context) {
+/**
+ * Builds the model of the entity the pointer points to.
+ */
+function createEntity (cf: GraphPointer, options?: Partial<BuilderOptions>, context?: Partial<BuilderContext>): EntityModel {
   return createEntityWithContext(cf, options || {}, context || {}).entity
 }
 
-function createEntityWithContext (cf, options, context) {
+function createEntityWithContext (cf: GraphPointer, options: Partial<BuilderOptions>, context: Partial<BuilderContext>) {
   if (!cf) {
     throw Error('Requires pointer')
   }
@@ -48,7 +54,7 @@ function createEntityWithContext (cf, options, context) {
     throw Error('Single pointer required')
   }
 
-  const defaultContext = {
+  const defaultContext: BuilderContext = {
     level: 0,
     visited: rdf.termSet(),
     remainingEntities: [],
@@ -59,7 +65,7 @@ function createEntityWithContext (cf, options, context) {
     { ...defaultContext, ...context })
 }
 
-function nodeWithLabels (cf, options, context) {
+function nodeWithLabels (cf: GraphPointer, options: BuilderOptions, context: BuilderContext): EntityModel {
   const label = getLabel(cf, options)
   const renderAs = options.renderAs(cf, options, context)
 
@@ -68,15 +74,15 @@ function nodeWithLabels (cf, options, context) {
   }
 }
 
-function canEmbed (options, context) {
-  return term => {
+function canEmbed (options: BuilderOptions, context: BuilderContext) {
+  return (term: Term) => {
     return (term.termType === 'NamedNode' || term.termType === 'BlankNode') &&
       !context.visited.has(term)
   }
 }
 
-function shouldEmbed (options, context) {
-  return term => {
+function shouldEmbed (options: BuilderOptions, context: BuilderContext) {
+  return (term: Term) => {
     if (term.termType === 'NamedNode' && !options.embedNamedNodes) {
       return false
     }
@@ -88,7 +94,7 @@ function shouldEmbed (options, context) {
 }
 
 // @TODO this should have the option: Breadth-first in addition to Depth-first
-function getRows (cf, options, context) {
+function getRows (cf: GraphPointer, options: BuilderOptions, context: BuilderContext): Row[] {
   return predicates(cf)
     .filter(property => !options.ignoreProperties.has(property))
     .map(property => {
@@ -98,16 +104,18 @@ function getRows (cf, options, context) {
         ...context, level: context.level + 1, incomingProperty: property
       }
       const renderAsList = options.embedLists && cf.out(property).isList()
+      const listItems = renderAsList ? [...cf.out(property).list() ?? []] : []
       const terms = renderAsList
-        ? [...cf.out(property).list()].map(
-            cf => cf.term)
+        ? listItems.map(cf => cf.term)
         : cf.out(property).terms
 
       if (renderAsList) {
         // If visualization is as list, do not show the auxiliary blank nodes.
-        [...cf.out(property).list()].map(cf => cf.in(ns.rdf.first).term)
+        listItems.map(cf => cf.in(ns.rdf.first).term)
           .forEach(term => {
-            context.visited.add(term)
+            if (term) {
+              context.visited.add(term)
+            }
           })
       }
 
@@ -130,13 +138,13 @@ function getRows (cf, options, context) {
     })
 }
 
-function getEntity (cf, options, context) {
+function getEntity (cf: GraphPointer, options: BuilderOptions, context: BuilderContext) {
   context.visited.add(cf.term)
   const rows = getRows(cf, options, context)
   const grouped = groupRows(rows, options)
   sortRows(grouped, options)
 
-  const entity = {
+  const entity: EntityModel = {
     ...nodeWithLabels(cf, options, context),
     ...(grouped && grouped.length &&
       { rows: grouped })

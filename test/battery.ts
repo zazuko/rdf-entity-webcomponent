@@ -1,6 +1,7 @@
-import rdf from '../src/rdf-ext.js'
+import type { Term } from '@rdfjs/types'
+import rdf from '../src/rdf-ext.ts'
 
-const battery = {
+const battery: Record<string, [string, Term]> = {
 
   simple: [
     `

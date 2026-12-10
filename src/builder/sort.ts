@@ -1,6 +1,8 @@
-import { ns } from '../namespaces.js'
+import type { Term } from '@rdfjs/types'
+import { ns } from '../namespaces.ts'
+import type { BuilderOptions, EntityModel, Row } from '../types.ts'
 
-function sortRows (rows, options) {
+function sortRows (rows: Row[], options: Pick<BuilderOptions, 'sortRows'>): void {
   const { sortRows } = options
   if (sortRows) {
     rows.sort(_sortRows)
@@ -11,17 +13,17 @@ function sortRows (rows, options) {
   }
 }
 
-const sortStrings = (a, b) => a.toUpperCase().localeCompare(b.toUpperCase())
-const sortNamed = (a, b) => sortStrings(a.value, b.value)
+const sortStrings = (a: string, b: string) => a.toUpperCase().localeCompare(b.toUpperCase())
+const sortNamed = (a: Term, b: Term) => sortStrings(a.value, b.value)
 
-function _sortItem (a, b) {
+function _sortItem (a: EntityModel, b: EntityModel): number {
   if (a.label && b.label) {
     return a.label.value.localeCompare(b.label.value)
   }
-  return sortNamed(a, b)
+  return sortNamed(a.term, b.term)
 }
 
-function _sortRows (a, b) {
+function _sortRows (a: Row, b: Row): number {
   if (!b.properties) {
     return 0
   }
@@ -39,7 +41,7 @@ function _sortRows (a, b) {
     return sortNamed(a.properties[0].term, b.properties[0].term)
   }
 
-  return b.properties.length < a.properties.length
+  return b.properties.length < a.properties.length ? 1 : 0
 }
 
 export { sortRows }

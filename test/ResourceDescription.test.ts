@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
-import { EntityList } from '../src/components/EntityList.js'
-import { battery } from './battery.js'
-import { toClownface } from './support/serialization.js'
+import { EntityList } from '../src/components/EntityList.ts'
+import { battery } from './battery.ts'
+import { toClownface } from './support/serialization.ts'
 import {
   render as renderWebComponent
 } from '@lit-labs/ssr/lib/render-with-global-dom-shim.js'

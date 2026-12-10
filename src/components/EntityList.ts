@@ -1,15 +1,21 @@
 import { html } from 'lit'
-import rdf from '../rdf-ext.js'
-import { createModel } from '../model.js'
-import { Entity } from './Entity.js'
+import type { TemplateResult } from 'lit'
+import type { Term } from '@rdfjs/types'
+import rdf from '../rdf-ext.ts'
+import { createModel } from '../model.ts'
+import type { BuilderOptions, EntityListInput } from '../types.ts'
+import { Entity } from './Entity.ts'
 
-function EntityList ({ dataset, terms }, options) {
+/**
+ * Renders all the entities of a dataset, starting with the given terms.
+ */
+function EntityList ({ dataset, terms }: EntityListInput, options: Partial<BuilderOptions>): TemplateResult {
   const subjects = rdf.termSet()
   for (const quad of [...dataset]) {
     subjects.add(quad.subject)
   }
 
-  const anchorFor = rdf.termMap()
+  const anchorFor = rdf.termMap<Term, string>()
   let blankCount = 0
   for (const term of subjects) {
     if (term.termType === 'BlankNode') {
@@ -30,7 +36,7 @@ function EntityList ({ dataset, terms }, options) {
         }
 
         // check if we already saw that value (to make sure to remove duplicates coming from other graphs)
-        const valuesSeen = new Set()
+        const valuesSeen = new Set<string>()
         row.values = row.values.filter((value) => {
           const jsonString = JSON.stringify(value)
           if (!valuesSeen.has(jsonString)) {

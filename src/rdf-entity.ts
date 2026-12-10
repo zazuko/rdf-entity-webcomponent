@@ -1,9 +1,44 @@
 import { css, html, LitElement } from 'lit'
-import rdf from '../src/rdf-ext.js'
-import { EntityList } from './components/EntityList.js'
-import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions } from './options.js'
+import type { DatasetCore, Term } from '@rdfjs/types'
+import rdf from './rdf-ext.ts'
+import { EntityList } from './components/EntityList.ts'
+import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions } from './options.ts'
 
+/**
+ * Displays an RDF dataset as a list of entities.
+ *
+ * The dataset is either given with the `dataset` property,
+ * or as Turtle in a `<script type="text/turtle">` child element.
+ *
+ * @tag rdf-entity
+ */
 export class RdfEntity extends LitElement {
+  /** The IRI of the entity to display first */
+  declare term: string | undefined
+  /** Display information such as languages or datatypes */
+  declare technicalCues: boolean
+  /** Group repeated properties or values for a compact visualization */
+  declare compactMode: boolean
+  /** The languages to use for labels, by priority */
+  declare preferredLanguages: string[]
+  /** Recursively embeds any named node positioned as an object */
+  declare embedNamedNodes: boolean
+  /** Recursively embeds any blank node positioned as an object */
+  declare embedBlankNodes: boolean
+  /** Display RDF lists as ordered lists */
+  declare embedLists: boolean
+  /** Highlights literals matching the preferred language */
+  declare highlightLanguage: boolean
+  /** The maximum depth of the trees */
+  declare maxLevel: number
+  /** Embeds images denoted by schema:image or foaf:img */
+  declare showImages: boolean
+  /** Hides types and labels from the rows */
+  declare simplifiedMode: boolean
+
+  private _dataset: DatasetCore | undefined
+  private _terms: Term[] | undefined
+
   static styles = css`
     :host {
       --border: #d1d1d1;
@@ -126,7 +161,7 @@ export class RdfEntity extends LitElement {
   constructor () {
     super()
     for (const [key, value] of Object.entries(DEFAULT_BUILDER_OPTIONS)) {
-      this[key] = value
+      (this as Record<string, unknown>)[key] = value
     }
 
     this.attachShadow({ mode: 'open' })
@@ -168,20 +203,27 @@ export class RdfEntity extends LitElement {
     }
   }
 
-  get dataset () {
+  /**
+   * An RDF/JS dataset.
+   *
+   * Note: this shadows `HTMLElement.dataset`, so the getter is typed as `any`
+   * to stay compatible with `HTMLElement`; the setter expects a `DatasetCore`.
+   */
+  get dataset (): any {
     return this._dataset
   }
 
-  set dataset (dataset) {
+  set dataset (dataset: DatasetCore | undefined) {
     this._dataset = dataset
     this.requestUpdate()
   }
 
-  get terms () {
+  /** The terms of the entities to display first */
+  get terms (): Term[] | undefined {
     return this._terms
   }
 
-  set terms (terms) {
+  set terms (terms: Term[] | undefined) {
     this._terms = terms
     this.requestUpdate()
   }
@@ -217,4 +259,10 @@ export class RdfEntity extends LitElement {
 
 if (typeof window !== 'undefined') {
   window.customElements.define('rdf-entity', RdfEntity)
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'rdf-entity': RdfEntity
+  }
 }

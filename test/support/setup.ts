@@ -5,7 +5,7 @@ import { snapshot } from 'node:test'
  * which `JSON.stringify` ignores. Serialize them explicitly so snapshots
  * keep all the information needed to tell terms apart.
  */
-function termReplacer (key, value) {
+function termReplacer (_key: string, value: any): unknown {
   if (value && typeof value === 'object' && typeof value.termType === 'string') {
     return {
       termType: value.termType,
@@ -18,5 +18,5 @@ function termReplacer (key, value) {
 }
 
 snapshot.setDefaultSnapshotSerializers([
-  (value) => JSON.stringify(value, termReplacer, 2)
+  (value: unknown) => JSON.stringify(value, termReplacer, 2)
 ])

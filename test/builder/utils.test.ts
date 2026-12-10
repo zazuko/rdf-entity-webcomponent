@@ -1,5 +1,5 @@
 import { describe, it } from 'node:test'
-import { splitIfVocab } from '../../src/builder/utils.js'
+import { splitIfVocab } from '../../src/builder/utils.ts'
 
 const entities = [
   'https://example.org/people/',

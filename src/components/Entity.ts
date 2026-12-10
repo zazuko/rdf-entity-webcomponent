@@ -1,6 +1,10 @@
 import { html } from 'lit'
+import type { TemplateResult } from 'lit'
+import type { BuilderOptions, EntityModel, RenderContext, Row as RowModel } from '../types.ts'
 
-function Entity (entity, options, context, renderedAsRoot) {
+type RenderOptions = Partial<BuilderOptions>
+
+function Entity (entity: EntityModel, options: RenderOptions, context: RenderContext, renderedAsRoot?: boolean): TemplateResult {
   const header = EntityHeader(entity, options,
     context, options.simplifiedMode)
   const rows = entity.rows
@@ -21,7 +25,7 @@ function Entity (entity, options, context, renderedAsRoot) {
   }
 }
 
-function EntityHeader (entity, options, context, includeTypes) {
+function EntityHeader (entity: EntityModel, options: RenderOptions, context: RenderContext, includeTypes?: boolean): TemplateResult {
   if (includeTypes) {
     return html`
       <div class="row">
@@ -44,7 +48,7 @@ function EntityHeader (entity, options, context, includeTypes) {
       </div>`
 }
 
-function Row (row, options, context) {
+function Row (row: RowModel, options: RenderOptions, context: RenderContext): TemplateResult {
   const predicatesList = html`
       <ul class="property">
           ${row.properties.map(property => html`
@@ -68,8 +72,8 @@ function Row (row, options, context) {
       </div>`
 }
 
-function TermWithCues (entity, options, context) {
-  const spans = []
+function TermWithCues (entity: EntityModel, options: RenderOptions, context: RenderContext): TemplateResult {
+  const spans: TemplateResult[] = []
   if (entity.label.vocab && options?.technicalCues) {
     spans.push(html`<span class="vocab">${entity.label.vocab}</span>`)
   }
@@ -96,14 +100,14 @@ function TermWithCues (entity, options, context) {
       <div>${spans}</div>`
 }
 
-function Term (entity, options, context) {
+function Term (entity: EntityModel, options: RenderOptions, context: RenderContext): TemplateResult {
   if (entity.renderAs === 'Image') {
     return html`
         <div class="img-container"><img alt="${entity.term.value}"
                                         src="${entity.term.value}"></div>`
   }
 
-  function maybeLink () {
+  function maybeLink (): string | undefined {
     if (entity.term.termType === 'Literal') {
       return undefined
     }
