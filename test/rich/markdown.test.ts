@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { DEFAULT_FEATURES, FEATURES } from '../../src/rich/features.ts'
 import type { Feature } from '../../src/rich/features.ts'
-import { decodeEntities, parseMarkdown } from '../../src/rich/markdown.ts'
+import { convertTokens, decodeEntities, parseMarkdown } from '../../src/rich/markdown.ts'
 import { renderRich } from '../../src/rich/render.ts'
 import { renderToString } from '../support/render.ts'
 
@@ -89,6 +89,20 @@ describe('Markdown', () => {
     it('escapes attributes', () => {
       assert.match(render('[a](https://example.org/"onmouseover="alert(1) "t\\"itle")'), /href="https:\/\/example.org\/%22onmouseover=%22alert\(1\)"/)
     })
+  })
+
+  it('keeps escaped characters', () => {
+    assert.equal(render('\\*not emphasis\\*'), '<p>*not emphasis*</p>')
+  })
+
+  it('displays links without a URL as text', () => {
+    assert.equal(render('[a]()'), '<p>a</p>')
+  })
+
+  it('displays unknown tokens as text, or as their content', () => {
+    const unknown = { type: 'unknown', raw: 'raw text' }
+    const withTokens = { type: 'unknown', raw: '', tokens: [{ type: 'text', raw: 'inner', text: 'inner' }] }
+    assert.deepEqual(convertTokens([unknown, withTokens]), [{ type: 'text', value: 'raw text' }, { type: 'text', value: 'inner' }])
   })
 
   it('decodes character references', () => {

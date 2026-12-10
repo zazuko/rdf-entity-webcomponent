@@ -98,4 +98,4 @@ function parseMarkdown (markdown: string): RichNode[] {
   return convertTokens(Lexer.lex(markdown, { gfm: true, breaks: true }))
 }
 
-export { parseMarkdown, decodeEntities }
+export { parseMarkdown, convertTokens, decodeEntities }
