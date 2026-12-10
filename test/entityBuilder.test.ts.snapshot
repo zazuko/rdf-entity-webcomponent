@@ -3823,6 +3823,7 @@ exports[`no grouping by value or property > list 1`] = `
     },
     "rows": [
       {
+        "renderAs": "List",
         "properties": [
           {
             "term": {
@@ -3845,23 +3846,7 @@ exports[`no grouping by value or property > list 1`] = `
               "value": "c",
               "fallbackLabel": true
             }
-          }
-        ]
-      },
-      {
-        "properties": [
-          {
-            "term": {
-              "termType": "NamedNode",
-              "value": "b"
-            },
-            "label": {
-              "value": "b",
-              "fallbackLabel": true
-            }
-          }
-        ],
-        "values": [
+          },
           {
             "term": {
               "termType": "NamedNode",
