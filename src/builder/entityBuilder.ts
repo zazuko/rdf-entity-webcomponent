@@ -22,6 +22,7 @@ const defaultOptions: BuilderOptions = {
   embedNamedNodes: false,
   embedBlankNodes: true,
   sortRows: true,
+  propertyOrder: [],
   maxLevel: undefined,
   preferredLanguages: ['en'],
   renderAs: (cf, options, context) => {

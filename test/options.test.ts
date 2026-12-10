@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { DEFAULT_LABEL_PROPERTIES } from '../src/builder/entityBuilder.ts'
 import { ns } from '../src/namespaces.ts'
-import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions } from '../src/options.ts'
+import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions, toTerm } from '../src/options.ts'
+import rdf from '../src/rdf-ext.ts'
 
 describe('getBuilderOptions', () => {
   it('has defaults', () => {
@@ -39,5 +40,30 @@ describe('getBuilderOptions', () => {
     assert.equal(options.maxLevel, 1)
     assert.equal(options.embedLists, true)
     assert.equal(options.technicalCues, true)
+  })
+})
+
+describe('toTerm', () => {
+  it('expands known prefixes', () => {
+    assert.ok(toTerm('schema:name').equals(ns.schema.name))
+    assert.ok(toTerm('rdf:type').equals(ns.rdf.type))
+  })
+
+  it('keeps IRIs as they are', () => {
+    assert.equal(toTerm('http://example.org/p').value, 'http://example.org/p')
+    assert.equal(toTerm(' http://schema.org/name ').value, 'http://schema.org/name')
+    assert.equal(toTerm('urn:example:p').value, 'urn:example:p')
+    assert.equal(toTerm('schema://not-a-prefix').value, 'schema://not-a-prefix')
+  })
+
+  it('keeps terms as they are', () => {
+    const term = rdf.namedNode('http://example.org/p')
+    assert.equal(toTerm(term), term)
+  })
+
+  it('is used for the property order', () => {
+    const { propertyOrder } = getBuilderOptions({ propertyOrder: ['schema:name', 'http://example.org/p'] })
+    assert.deepEqual(propertyOrder?.map(term => term.value), [ns.schema.name.value, 'http://example.org/p'])
+    assert.deepEqual(DEFAULT_BUILDER_OPTIONS.propertyOrder, [])
   })
 })

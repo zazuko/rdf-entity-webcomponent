@@ -82,7 +82,33 @@ describe('rdf-entity', () => {
       highlightLanguage: 'highlight-language',
       maxLevel: 'max-level',
       showImages: 'show-images',
-      simplifiedMode: 'simplified-mode'
+      simplifiedMode: 'simplified-mode',
+      propertyOrder: 'property-order'
+    })
+  })
+
+  describe('property order', () => {
+    const fromAttribute = (value: string) => {
+      const converter = RdfEntity.properties.propertyOrder.converter as { fromAttribute: (value: string) => unknown }
+      return converter.fromAttribute(value)
+    }
+
+    it('reads the attribute as a list separated by whitespace', () => {
+      assert.deepEqual(fromAttribute(' schema:name\n  http://example.org/p '), ['schema:name', 'http://example.org/p'])
+    })
+
+    it('reads the attribute as a JSON array', () => {
+      assert.deepEqual(fromAttribute('["schema:name", "http://example.org/p"]'), ['schema:name', 'http://example.org/p'])
+    })
+
+    it('displays the listed properties first', () => {
+      const el = element(`
+        @prefix schema: <http://schema.org/> .
+        <http://example.org/a> schema:name "A" ; schema:description "Desc" ; schema:about "About" .`)
+      const rowProperties = () => [...renderToString(el.render()).matchAll(/<a href="http:\/\/schema.org\/(\w+)"/g)].map(m => m[1])
+      assert.deepEqual(rowProperties(), ['about', 'description', 'name'])
+      el.propertyOrder = ['schema:name', 'http://schema.org/description']
+      assert.deepEqual(rowProperties(), ['name', 'description', 'about'])
     })
   })
 })

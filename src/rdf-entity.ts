@@ -5,6 +5,18 @@ import { EntityList } from './components/EntityList.ts'
 import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions } from './options.ts'
 
 /**
+ * Parses an attribute value given either as a JSON array,
+ * or as a list of values separated by whitespace.
+ */
+function parseList (value: string | null): string[] {
+  const trimmed = (value ?? '').trim()
+  if (trimmed.startsWith('[')) {
+    return JSON.parse(trimmed)
+  }
+  return trimmed.split(/\s+/).filter(Boolean)
+}
+
+/**
  * Displays an RDF dataset as a list of entities.
  *
  * The dataset is either given with the `dataset` property,
@@ -35,6 +47,8 @@ export class RdfEntity extends LitElement {
   declare showImages: boolean
   /** Hides types and labels from the rows */
   declare simplifiedMode: boolean
+  /** Properties to display first, in this order (IRIs, prefixed names or RDF/JS terms) */
+  declare propertyOrder: Array<string | Term>
 
   private _dataset: DatasetCore | undefined
   private _terms: Term[] | undefined
@@ -199,6 +213,12 @@ export class RdfEntity extends LitElement {
         type: Boolean,
         attribute: 'simplified-mode',
         required: false
+      },
+      propertyOrder: {
+        type: Array,
+        attribute: 'property-order',
+        required: false,
+        converter: { fromAttribute: parseList }
       }
     }
   }
