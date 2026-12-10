@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import { DEFAULT_LABEL_PROPERTIES } from '../src/builder/entityBuilder.ts'
+import { ns } from '../src/namespaces.ts'
+import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions } from '../src/options.ts'
+
+describe('getBuilderOptions', () => {
+  it('has defaults', () => {
+    assert.deepEqual(DEFAULT_BUILDER_OPTIONS.preferredLanguages, ['en', 'fr', 'de', 'it'])
+    assert.equal(DEFAULT_BUILDER_OPTIONS.highlightLanguage, 'en')
+    assert.equal(DEFAULT_BUILDER_OPTIONS.maxLevel, 3)
+    for (const key of ['technicalCues', 'embedLists', 'embedNamedNodes', 'embedBlankNodes', 'showImages',
+      'simplifiedMode', 'groupValuesByProperty', 'groupPropertiesByValue'] as const) {
+      assert.equal(DEFAULT_BUILDER_OPTIONS[key], false, key)
+    }
+    assert.equal(DEFAULT_BUILDER_OPTIONS.ignoreProperties?.size, 0)
+  })
+
+  it('highlights the first preferred language', () => {
+    assert.equal(getBuilderOptions({ preferredLanguages: ['de', 'en'] }).highlightLanguage, 'de')
+    assert.equal(getBuilderOptions({ preferredLanguages: [] }).highlightLanguage, undefined)
+  })
+
+  it('groups values and properties in compact mode', () => {
+    const options = getBuilderOptions({ compactMode: true })
+    assert.equal(options.groupValuesByProperty, true)
+    assert.equal(options.groupPropertiesByValue, true)
+  })
+
+  it('hides types and labels in simplified mode', () => {
+    const options = getBuilderOptions({ simplifiedMode: true })
+    for (const property of [ns.rdf.type, ...DEFAULT_LABEL_PROPERTIES]) {
+      assert.ok(options.ignoreProperties?.has(property), property.value)
+    }
+  })
+
+  it('passes the other options through', () => {
+    const options = getBuilderOptions({ maxLevel: 1, embedLists: true, technicalCues: true })
+    assert.equal(options.maxLevel, 1)
+    assert.equal(options.embedLists, true)
+    assert.equal(options.technicalCues, true)
+  })
+})

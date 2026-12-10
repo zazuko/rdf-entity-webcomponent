@@ -23,12 +23,13 @@ function splitIfVocab (iri: string): VocabValue {
     return iri.startsWith(value().value)
   })
   if (candidates.length) {
-    candidates.sort(([, iri1], [, iri2]) => iri2.length - iri1.length)
-    const found = candidates[0]
+    // Use the most specific (longest) matching namespace
+    candidates.sort(([, ns1], [, ns2]) => ns2().value.length - ns1().value.length)
+    const [vocab, namespace] = candidates[0]
 
     return {
-      value: iri.replace(new RegExp(`^${found[1]().value}`), ''),
-      vocab: found[0]
+      value: iri.slice(namespace().value.length),
+      vocab
     }
   }
   const lastSegment = iri.endsWith('/')

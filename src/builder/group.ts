@@ -6,14 +6,17 @@ type GroupOptions = Pick<BuilderOptions, 'groupValuesByProperty' | 'groupPropert
 
 function groupRows (rows: Row[], options: GroupOptions): Row[] {
   // Already grouped by property. If groupValuesByProperty is false, expand.
+  // Lists are kept together, as their values only make sense as a whole.
   const byProperty = options.groupValuesByProperty
     ? rows
     : rows.map(
-      row => row.values.map(value => {
-        return {
-          properties: row.properties, values: [value]
-        }
-      })).flat()
+      row => row.renderAs === 'List'
+        ? [row]
+        : row.values.map(value => {
+          return {
+            properties: row.properties, values: [value]
+          }
+        })).flat()
   return options.groupPropertiesByValue
     ? _groupByValue(byProperty)
     : byProperty

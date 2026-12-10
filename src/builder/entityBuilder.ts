@@ -105,9 +105,10 @@ function getRows (cf: GraphPointer, options: BuilderOptions, context: BuilderCon
       }
       const renderAsList = options.embedLists && cf.out(property).isList()
       const listItems = renderAsList ? [...cf.out(property).list() ?? []] : []
+      // The same value can appear in several graphs: only keep it once (except in lists)
       const terms = renderAsList
         ? listItems.map(cf => cf.term)
-        : cf.out(property).terms
+        : [...rdf.termSet(cf.out(property).terms)]
 
       if (renderAsList) {
         // If visualization is as list, do not show the auxiliary blank nodes.
