@@ -1,2 +1,2 @@
 allowBuilds:
-  esbuild: true
+  rs-module-lexer: false
