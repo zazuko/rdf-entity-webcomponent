@@ -1,0 +1,5120 @@
+exports[`default > blank node 1`] = `
+[
+  "\\n<a> <b> [ <c> <d> ] .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "BlankNode",
+              "value": "n3-5"
+            },
+            "label": {
+              "value": "n3-5",
+              "fallbackLabel": true
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "c"
+                    },
+                    "label": {
+                      "value": "c",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "d"
+                    },
+                    "label": {
+                      "value": "d",
+                      "fallbackLabel": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > does not repeat 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > foaf image 1`] = `
+[
+  "\\n<a> <http://xmlns.com/foaf/0.1/img> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/img"
+            },
+            "label": {
+              "value": "img",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > groups attributes 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > groups by value 1`] = `
+[
+  "\\n<a> <b> <d> ;\\n    <c> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > languages 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"prefered\\"@en .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "language": "en",
+      "value": "prefered"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "prefered",
+              "language": "en",
+              "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            "label": {
+              "language": "en",
+              "datatype": {
+                "value": "langString",
+                "vocab": "rdf"
+              },
+              "value": "prefered"
+            }
+          },
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > languagesMultiple 1`] = `
+[
+  "\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"first\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"second\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "first"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "first",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "first"
+            }
+          },
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "second",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "second"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > list 1`] = `
+[
+  "\\n<a> <b> ( <c> <d> ) .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "renderAs": "List",
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > literal 1`] = `
+[
+  "\\n<a> <b> \\"c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "c",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > object label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://xmlns.com/foaf/0.1/name> \\"foaf c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > object label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > object label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://schema.org/name> \\"schema c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > object label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > predicate label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://xmlns.com/foaf/0.1/name> \\"foaf b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > predicate label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > predicate label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://schema.org/name> \\"schema b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > predicate label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > schema image 1`] = `
+[
+  "\\n<a> <http://schema.org/image> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/image"
+            },
+            "label": {
+              "value": "image",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > simple 1`] = `
+[
+  "\\n<a> <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > subject label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://xmlns.com/foaf/0.1/name> \\"foaf a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://xmlns.com/foaf/0.1/name"
+      },
+      "value": "foaf a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "foaf a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "foaf a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > subject label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "value": "rdfs a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2000/01/rdf-schema#label"
+            },
+            "label": {
+              "value": "label",
+              "vocab": "rdfs",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "rdfs a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "rdfs a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > subject label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://schema.org/name> \\"schema a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://schema.org/name"
+      },
+      "value": "schema a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "schema a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "schema a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > subject label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "skos a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`default > types 1`] = `
+[
+  "<a> a <b> .\\n<a> a <c> .\\n<c> <http://schema.org/name> \\"class c\\" .\\n\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+            },
+            "label": {
+              "value": "type",
+              "vocab": "rdf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "class c"
+            }
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "b"
+        },
+        "label": {
+          "value": "b",
+          "fallbackLabel": true
+        }
+      },
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "c"
+        },
+        "label": {
+          "property": {
+            "termType": "NamedNode",
+            "value": "http://schema.org/name"
+          },
+          "value": "class c"
+        }
+      }
+    ]
+  }
+]
+`;
+
+exports[`do not repeat with compactMode false 1`] = `
+{
+  "term": {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  "label": {
+    "value": "a",
+    "fallbackLabel": true
+  },
+  "rows": [
+    {
+      "properties": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "d"
+          },
+          "label": {
+            "value": "d",
+            "fallbackLabel": true
+          }
+        }
+      ],
+      "values": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "e"
+          },
+          "label": {
+            "value": "e",
+            "fallbackLabel": true
+          },
+          "rows": [
+            {
+              "properties": [
+                {
+                  "term": {
+                    "termType": "NamedNode",
+                    "value": "b"
+                  },
+                  "label": {
+                    "value": "b",
+                    "fallbackLabel": true
+                  }
+                }
+              ],
+              "values": [
+                {
+                  "term": {
+                    "termType": "NamedNode",
+                    "value": "c"
+                  },
+                  "label": {
+                    "value": "c",
+                    "fallbackLabel": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+`;
+
+exports[`do not repeat with compactMode true 1`] = `
+{
+  "term": {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  "label": {
+    "value": "a",
+    "fallbackLabel": true
+  },
+  "rows": [
+    {
+      "properties": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "d"
+          },
+          "label": {
+            "value": "d",
+            "fallbackLabel": true
+          }
+        }
+      ],
+      "values": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "e"
+          },
+          "label": {
+            "value": "e",
+            "fallbackLabel": true
+          },
+          "rows": [
+            {
+              "properties": [
+                {
+                  "term": {
+                    "termType": "NamedNode",
+                    "value": "b"
+                  },
+                  "label": {
+                    "value": "b",
+                    "fallbackLabel": true
+                  }
+                }
+              ],
+              "values": [
+                {
+                  "term": {
+                    "termType": "NamedNode",
+                    "value": "c"
+                  },
+                  "label": {
+                    "value": "c",
+                    "fallbackLabel": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+`;
+
+exports[`fetch languages 1`] = `
+{
+  "term": {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  "label": {
+    "property": {
+      "termType": "NamedNode",
+      "value": "http://schema.org/name"
+    },
+    "language": "de",
+    "value": "Me"
+  },
+  "rows": [
+    {
+      "properties": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "http://schema.org/name"
+          },
+          "label": {
+            "value": "name",
+            "vocab": "schema",
+            "fallbackLabel": true
+          }
+        }
+      ],
+      "values": [
+        {
+          "term": {
+            "termType": "Literal",
+            "value": "Me",
+            "language": "de",
+            "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+          },
+          "label": {
+            "language": "de",
+            "datatype": {
+              "value": "langString",
+              "vocab": "rdf"
+            },
+            "value": "Me"
+          }
+        },
+        {
+          "term": {
+            "termType": "Literal",
+            "value": "Or me",
+            "datatype": "http://www.w3.org/2001/XMLSchema#string"
+          },
+          "label": {
+            "datatype": {
+              "value": "string",
+              "vocab": "xsd"
+            },
+            "value": "Or me"
+          }
+        }
+      ]
+    }
+  ]
+}
+`;
+
+exports[`ignore property > blank node 1`] = `
+[
+  "\\n<a> <b> [ <c> <d> ] .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "BlankNode",
+              "value": "n3-8"
+            },
+            "label": {
+              "value": "n3-8",
+              "fallbackLabel": true
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "c"
+                    },
+                    "label": {
+                      "value": "c",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "d"
+                    },
+                    "label": {
+                      "value": "d",
+                      "fallbackLabel": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > does not repeat 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > foaf image 1`] = `
+[
+  "\\n<a> <http://xmlns.com/foaf/0.1/img> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/img"
+            },
+            "label": {
+              "value": "img",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > groups attributes 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > groups by value 1`] = `
+[
+  "\\n<a> <b> <d> ;\\n    <c> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > languages 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"prefered\\"@en .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "language": "en",
+      "value": "prefered"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "prefered",
+              "language": "en",
+              "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            "label": {
+              "language": "en",
+              "datatype": {
+                "value": "langString",
+                "vocab": "rdf"
+              },
+              "value": "prefered"
+            }
+          },
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > languagesMultiple 1`] = `
+[
+  "\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"first\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"second\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "first"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "first",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "first"
+            }
+          },
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "second",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "second"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > list 1`] = `
+[
+  "\\n<a> <b> ( <c> <d> ) .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "renderAs": "List",
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > literal 1`] = `
+[
+  "\\n<a> <b> \\"c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "c",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > object label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://xmlns.com/foaf/0.1/name> \\"foaf c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://xmlns.com/foaf/0.1/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "foaf",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "foaf c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "foaf c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > object label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > object label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://schema.org/name> \\"schema c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://schema.org/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "schema",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "schema c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "schema c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > object label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+                    },
+                    "label": {
+                      "value": "prefLabel",
+                      "vocab": "skos",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "skos c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "skos c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > predicate label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://xmlns.com/foaf/0.1/name> \\"foaf b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > predicate label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > predicate label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://schema.org/name> \\"schema b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > predicate label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > schema image 1`] = `
+[
+  "\\n<a> <http://schema.org/image> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/image"
+            },
+            "label": {
+              "value": "image",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > simple 1`] = `
+[
+  "\\n<a> <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > subject label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://xmlns.com/foaf/0.1/name> \\"foaf a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://xmlns.com/foaf/0.1/name"
+      },
+      "value": "foaf a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "foaf a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "foaf a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > subject label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "value": "rdfs a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > subject label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://schema.org/name> \\"schema a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://schema.org/name"
+      },
+      "value": "schema a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "schema a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "schema a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > subject label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "skos a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`ignore property > types 1`] = `
+[
+  "<a> a <b> .\\n<a> a <c> .\\n<c> <http://schema.org/name> \\"class c\\" .\\n\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+            },
+            "label": {
+              "value": "type",
+              "vocab": "rdf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          },
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "class c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://schema.org/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "schema",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "class c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "class c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "b"
+        },
+        "label": {
+          "value": "b",
+          "fallbackLabel": true
+        }
+      },
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "c"
+        },
+        "label": {
+          "property": {
+            "termType": "NamedNode",
+            "value": "http://schema.org/name"
+          },
+          "value": "class c"
+        }
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > blank node 1`] = `
+[
+  "\\n<a> <b> [ <c> <d> ] .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "BlankNode",
+              "value": "n3-11"
+            },
+            "label": {
+              "value": "n3-11",
+              "fallbackLabel": true
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "c"
+                    },
+                    "label": {
+                      "value": "c",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "d"
+                    },
+                    "label": {
+                      "value": "d",
+                      "fallbackLabel": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > does not repeat 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > foaf image 1`] = `
+[
+  "\\n<a> <http://xmlns.com/foaf/0.1/img> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/img"
+            },
+            "label": {
+              "value": "img",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > groups attributes 1`] = `
+[
+  "\\n<a> <b> <c> ;\\n    <b> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > groups by value 1`] = `
+[
+  "\\n<a> <b> <d> ;\\n    <c> <d> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > languages 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"prefered\\"@en .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "language": "en",
+      "value": "prefered"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "prefered",
+              "language": "en",
+              "datatype": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"
+            },
+            "label": {
+              "language": "en",
+              "datatype": {
+                "value": "langString",
+                "vocab": "rdf"
+              },
+              "value": "prefered"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > languagesMultiple 1`] = `
+[
+  "\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"first\\" .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"second\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "first"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "first",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "first"
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "second",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "second"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > list 1`] = `
+[
+  "\\n<a> <b> ( <c> <d> ) .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "d"
+            },
+            "label": {
+              "value": "d",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > literal 1`] = `
+[
+  "\\n<a> <b> \\"c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "c",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "c"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > object label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://xmlns.com/foaf/0.1/name> \\"foaf c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://xmlns.com/foaf/0.1/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "foaf",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "foaf c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "foaf c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > object label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://www.w3.org/2000/01/rdf-schema#label"
+                    },
+                    "label": {
+                      "value": "label",
+                      "vocab": "rdfs",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "rdfs c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "rdfs c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > object label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://schema.org/name> \\"schema c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://schema.org/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "schema",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "schema c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "schema c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > object label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<c> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos c\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+                    },
+                    "label": {
+                      "value": "prefLabel",
+                      "vocab": "skos",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "skos c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "skos c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > predicate label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://xmlns.com/foaf/0.1/name> \\"foaf b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://xmlns.com/foaf/0.1/name"
+              },
+              "value": "foaf b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > predicate label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2000/01/rdf-schema#label"
+              },
+              "value": "rdfs b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > predicate label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://schema.org/name> \\"schema b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "schema b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > predicate label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<b> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos b\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+              },
+              "value": "skos b"
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > schema image 1`] = `
+[
+  "\\n<a> <http://schema.org/image> <little-cat> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/image"
+            },
+            "label": {
+              "value": "image",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "little-cat"
+            },
+            "label": {
+              "value": "little-cat",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > simple 1`] = `
+[
+  "\\n<a> <b> <c> .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > subject label foaf 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://xmlns.com/foaf/0.1/name> \\"foaf a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://xmlns.com/foaf/0.1/name"
+      },
+      "value": "foaf a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://xmlns.com/foaf/0.1/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "foaf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "foaf a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "foaf a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > subject label rdfs 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2000/01/rdf-schema#label> \\"rdfs a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2000/01/rdf-schema#label"
+      },
+      "value": "rdfs a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2000/01/rdf-schema#label"
+            },
+            "label": {
+              "value": "label",
+              "vocab": "rdfs",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "rdfs a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "rdfs a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > subject label schema 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://schema.org/name> \\"schema a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://schema.org/name"
+      },
+      "value": "schema a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://schema.org/name"
+            },
+            "label": {
+              "value": "name",
+              "vocab": "schema",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "schema a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "schema a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > subject label skos 1`] = `
+[
+  "\\n<a> <b> <c> .\\n<a> <http://www.w3.org/2004/02/skos/core#prefLabel> \\"skos a\\" .\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "property": {
+        "termType": "NamedNode",
+        "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+      },
+      "value": "skos a"
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "value": "c",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "label": {
+              "value": "prefLabel",
+              "vocab": "skos",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "Literal",
+              "value": "skos a",
+              "datatype": "http://www.w3.org/2001/XMLSchema#string"
+            },
+            "label": {
+              "datatype": {
+                "value": "string",
+                "vocab": "xsd"
+              },
+              "value": "skos a"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
+`;
+
+exports[`no grouping by value or property > types 1`] = `
+[
+  "<a> a <b> .\\n<a> a <c> .\\n<c> <http://schema.org/name> \\"class c\\" .\\n\\n",
+  {
+    "termType": "NamedNode",
+    "value": "a"
+  },
+  {
+    "term": {
+      "termType": "NamedNode",
+      "value": "a"
+    },
+    "label": {
+      "value": "a",
+      "fallbackLabel": true
+    },
+    "rows": [
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+            },
+            "label": {
+              "value": "type",
+              "vocab": "rdf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "b"
+            },
+            "label": {
+              "value": "b",
+              "fallbackLabel": true
+            }
+          }
+        ]
+      },
+      {
+        "properties": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+            },
+            "label": {
+              "value": "type",
+              "vocab": "rdf",
+              "fallbackLabel": true
+            }
+          }
+        ],
+        "values": [
+          {
+            "term": {
+              "termType": "NamedNode",
+              "value": "c"
+            },
+            "label": {
+              "property": {
+                "termType": "NamedNode",
+                "value": "http://schema.org/name"
+              },
+              "value": "class c"
+            },
+            "rows": [
+              {
+                "properties": [
+                  {
+                    "term": {
+                      "termType": "NamedNode",
+                      "value": "http://schema.org/name"
+                    },
+                    "label": {
+                      "value": "name",
+                      "vocab": "schema",
+                      "fallbackLabel": true
+                    }
+                  }
+                ],
+                "values": [
+                  {
+                    "term": {
+                      "termType": "Literal",
+                      "value": "class c",
+                      "datatype": "http://www.w3.org/2001/XMLSchema#string"
+                    },
+                    "label": {
+                      "datatype": {
+                        "value": "string",
+                        "vocab": "xsd"
+                      },
+                      "value": "class c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "types": [
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "b"
+        },
+        "label": {
+          "value": "b",
+          "fallbackLabel": true
+        }
+      },
+      {
+        "term": {
+          "termType": "NamedNode",
+          "value": "c"
+        },
+        "label": {
+          "property": {
+            "termType": "NamedNode",
+            "value": "http://schema.org/name"
+          },
+          "value": "class c"
+        }
+      }
+    ]
+  }
+]
+`;
+
+exports[`show images foaf 1`] = `
+{
+  "term": {
+    "termType": "NamedNode",
+    "value": "dog"
+  },
+  "label": {
+    "value": "dog",
+    "fallbackLabel": true
+  },
+  "rows": [
+    {
+      "properties": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "http://xmlns.com/foaf/0.1/img"
+          },
+          "label": {
+            "value": "img",
+            "vocab": "foaf",
+            "fallbackLabel": true
+          }
+        }
+      ],
+      "values": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "dogImg"
+          },
+          "label": {
+            "value": "dogImg",
+            "fallbackLabel": true
+          },
+          "renderAs": "Image"
+        }
+      ]
+    }
+  ]
+}
+`;
+
+exports[`show images schema 1`] = `
+{
+  "term": {
+    "termType": "NamedNode",
+    "value": "cat"
+  },
+  "label": {
+    "value": "cat",
+    "fallbackLabel": true
+  },
+  "rows": [
+    {
+      "properties": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "http://schema.org/image"
+          },
+          "label": {
+            "value": "image",
+            "vocab": "schema",
+            "fallbackLabel": true
+          }
+        }
+      ],
+      "values": [
+        {
+          "term": {
+            "termType": "NamedNode",
+            "value": "catImg"
+          },
+          "label": {
+            "value": "catImg",
+            "fallbackLabel": true
+          },
+          "renderAs": "Image"
+        }
+      ]
+    }
+  ]
+}
+`;

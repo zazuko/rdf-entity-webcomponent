@@ -1,0 +1,18 @@
+exports[`utils > splitIfVocab http://www.w3.org/2001/XMLSchema#string 1`] = `
+{
+  "value": "string",
+  "vocab": "xsd"
+}
+`;
+
+exports[`utils > splitIfVocab https://example.org/people 1`] = `
+{
+  "value": "people"
+}
+`;
+
+exports[`utils > splitIfVocab https://example.org/people/ 1`] = `
+{
+  "value": "people"
+}
+`;
