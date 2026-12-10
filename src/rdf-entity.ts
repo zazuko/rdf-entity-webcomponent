@@ -57,6 +57,22 @@ export class RdfEntity extends LitElement {
   declare markdownProperties: Array<string | Term> | undefined
   /** Kinds of Markdown items to render */
   declare markdownFeatures: string[] | undefined
+  /** Render some literals as HTML */
+  declare renderHtml: boolean
+  /** Datatypes of the literals to render as HTML (`*` for any datatype) */
+  declare htmlDatatypes: Array<string | Term> | undefined
+  /** Properties whose literal values are rendered as HTML */
+  declare htmlProperties: Array<string | Term> | undefined
+  /** Kinds of HTML items to render */
+  declare htmlFeatures: string[] | undefined
+  /** Render some literals as XML */
+  declare renderXml: boolean
+  /** Datatypes of the literals to render as XML (`*` for any datatype) */
+  declare xmlDatatypes: Array<string | Term> | undefined
+  /** Properties whose literal values are rendered as XML */
+  declare xmlProperties: Array<string | Term> | undefined
+  /** Kinds of XML items to render */
+  declare xmlFeatures: string[] | undefined
 
   private _dataset: DatasetCore | undefined
   private _terms: Term[] | undefined
@@ -279,6 +295,26 @@ export class RdfEntity extends LitElement {
       },
       markdownFeatures: {
         type: Array, attribute: 'markdown-features', required: false, converter: { fromAttribute: parseList }
+      },
+      renderHtml: { type: Boolean, attribute: 'render-html', required: false },
+      htmlDatatypes: {
+        type: Array, attribute: 'html-datatypes', required: false, converter: { fromAttribute: parseList }
+      },
+      htmlProperties: {
+        type: Array, attribute: 'html-properties', required: false, converter: { fromAttribute: parseList }
+      },
+      htmlFeatures: {
+        type: Array, attribute: 'html-features', required: false, converter: { fromAttribute: parseList }
+      },
+      renderXml: { type: Boolean, attribute: 'render-xml', required: false },
+      xmlDatatypes: {
+        type: Array, attribute: 'xml-datatypes', required: false, converter: { fromAttribute: parseList }
+      },
+      xmlProperties: {
+        type: Array, attribute: 'xml-properties', required: false, converter: { fromAttribute: parseList }
+      },
+      xmlFeatures: {
+        type: Array, attribute: 'xml-features', required: false, converter: { fromAttribute: parseList }
       }
     }
   }

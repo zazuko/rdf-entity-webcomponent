@@ -5,7 +5,7 @@ import { ns } from '../src/namespaces.ts'
 import { DEFAULT_BUILDER_OPTIONS, getBuilderOptions, toTerm } from '../src/options.ts'
 import rdf from '../src/rdf-ext.ts'
 import { DEFAULT_FEATURES } from '../src/rich/features.ts'
-import { DEFAULT_MARKDOWN_DATATYPES } from '../src/rich/formats.ts'
+import { DEFAULT_HTML_DATATYPES, DEFAULT_MARKDOWN_DATATYPES, DEFAULT_XML_DATATYPES } from '../src/rich/formats.ts'
 
 describe('getBuilderOptions', () => {
   it('has defaults', () => {
@@ -97,5 +97,32 @@ describe('Markdown options', () => {
     const { markdown } = getBuilderOptions({ renderMarkdown: true, markdownDatatypes: ['*'] })
     assert.equal(markdown?.anyDatatype, true)
     assert.deepEqual(markdown?.datatypes, [])
+  })
+})
+
+describe('HTML and XML options', () => {
+  it('are disabled by default, with the well-known datatypes and basic features', () => {
+    const { html, xml } = DEFAULT_BUILDER_OPTIONS
+    assert.equal(html?.enabled, false)
+    assert.equal(html?.datatypes, DEFAULT_HTML_DATATYPES)
+    assert.deepEqual(html?.features, DEFAULT_FEATURES)
+    assert.equal(xml?.enabled, false)
+    assert.equal(xml?.datatypes, DEFAULT_XML_DATATYPES)
+    assert.deepEqual(xml?.features, DEFAULT_FEATURES)
+  })
+
+  it('can be configured', () => {
+    const { html, xml } = getBuilderOptions({
+      renderHtml: true,
+      htmlDatatypes: ['*'],
+      htmlFeatures: ['list'],
+      renderXml: true,
+      xmlProperties: ['schema:text']
+    })
+    assert.equal(html?.enabled, true)
+    assert.equal(html?.anyDatatype, true)
+    assert.deepEqual(html?.features, ['list'])
+    assert.equal(xml?.enabled, true)
+    assert.deepEqual(xml?.properties.map(t => t.value), [ns.schema.text.value])
   })
 })

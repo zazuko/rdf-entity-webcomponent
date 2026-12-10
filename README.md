@@ -74,10 +74,7 @@ See [examples/static.ts](./examples/static.ts) (`node examples/static.ts`).
 | `simplifiedMode`     | `simplified-mode`     | `Boolean` | `false`                    | Show the types next to the entity name, and hide `rdf:type` and label rows                          |
 | `propertyOrder`      | `property-order`      | `Array`   | `[]`                       | Properties to display first, in this order (see below)                                              |
 | `highlightLanguage`  | `highlight-language`  | `Boolean` |                            | Literals that are not in the first preferred language are dimmed. Always on: the attribute has no effect |
-| `renderMarkdown`     | `render-markdown`     | `Boolean` | `false`                    | Render some literals as Markdown (see below)                                                        |
-| `markdownDatatypes`  | `markdown-datatypes`  | `Array`   | well-known datatypes       | Datatypes of the literals to render as Markdown, `*` for any                                        |
-| `markdownProperties` | `markdown-properties` | `Array`   | `[]`                       | Properties whose literal values are rendered as Markdown, whatever their datatype                   |
-| `markdownFeatures`   | `markdown-features`   | `Array`   | `strong emphasis link break` | Kinds of Markdown items to render                                                                 |
+| `renderMarkdown`, `renderHtml`, `renderXml` | `render-markdown`, `render-html`, `render-xml` | `Boolean` | `false` | Render some literals as Markdown, HTML or XML (see below) |
 
 Labels come from `foaf:name`, `skos:prefLabel`, `schema:name` or `rdfs:label` (in this order), otherwise from the end of the IRI.
 
@@ -90,17 +87,29 @@ In the attribute, separate the properties with spaces. You can use full IRIs, or
 <rdf-entity property-order="schema:name schema:description http://example.org/custom"></rdf-entity>
 ```
 
-### Markdown
+### Rich literals: Markdown, HTML and XML
 
-With `render-markdown`, literals are rendered as [GitHub flavored Markdown](https://github.github.com/gfm/) when their datatype is in `markdown-datatypes`, or when they are the value of a property in `markdown-properties`.
+Literals can be rendered as [GitHub flavored Markdown](https://github.github.com/gfm/), HTML or XML. This is disabled by default.
+Each format is configured with the same four properties, shown here for Markdown (replace `markdown` by `html` or `xml`):
+
+| Attribute             | Default                      | Description                                                              |
+|-----------------------|------------------------------|--------------------------------------------------------------------------|
+| `render-markdown`     | `false`                      | Enable the format                                                        |
+| `markdown-datatypes`  | well-known datatypes (below) | Datatypes of the literals to render, `*` for any datatype                |
+| `markdown-properties` |                              | Properties whose literal values are rendered, whatever their datatype   |
+| `markdown-features`   | `strong emphasis link break` | Kinds of items to render, the others are displayed as text               |
 
 ```html
-<rdf-entity render-markdown markdown-properties="schema:description"></rdf-entity>
+<rdf-entity render-markdown markdown-properties="schema:description" render-html></rdf-entity>
 ```
 
-- Default datatypes: `https://www.iana.org/assignments/media-types/text/markdown`, `http://www.w3.org/ns/iana/media-types/text/markdown#Resource` and `http://ns.ontowiki.net/SysOnt/Markdown`.
-- `markdown-features` lists the items to render: `strong`, `emphasis`, `link` and `break` by default, and also `strikethrough`, `code`, `codeblock`, `heading`, `list`, `blockquote`, `image`, `table` and `rule`. Other items are displayed as text.
-- The content is safe to render: raw HTML is displayed as text, links only use `http`, `https` or `mailto` and open in a new tab (`noopener noreferrer`), and images only use `http` or `https`.
+- Default datatypes:
+  - Markdown: `https://www.iana.org/assignments/media-types/text/markdown`, `http://www.w3.org/ns/iana/media-types/text/markdown#Resource`, `http://ns.ontowiki.net/SysOnt/Markdown`
+  - HTML: `rdf:HTML`, `https://www.iana.org/assignments/media-types/text/html`, `http://www.w3.org/ns/iana/media-types/text/html#Resource`
+  - XML: `rdf:XMLLiteral`, `https://www.iana.org/assignments/media-types/application/xml`, `http://www.w3.org/ns/iana/media-types/application/xml#Resource`
+- Features: `strong`, `emphasis`, `link` and `break` by default, and also `strikethrough`, `code`, `codeblock`, `heading`, `list`, `blockquote`, `image`, `table` and `rule`.
+- XML is rendered like HTML (XHTML elements, by local name). Other elements are reduced to their text.
+- The content is safe to render: scripts, styles, event handlers and other attributes are removed, raw HTML in Markdown is displayed as text, links only use `http`, `https` or `mailto` and open in a new tab (`noopener noreferrer`), and images only use `http` or `https`.
 
 ## Styling
 
