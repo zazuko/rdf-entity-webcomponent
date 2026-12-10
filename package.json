@@ -9,7 +9,7 @@
     "prepare": "husky install",
     "updateManifest": "cem analyze --globs \"src/rdf-entity.js\"",
     "test": "standard && pnpm run test:node",
-    "test:node": "node --import ./test/support/setup.js --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/**/*.test.js\"",
+    "test:node": "c8 --reporter=lcov --reporter=text node --import ./test/support/setup.js --test \"test/**/*.test.js\"",
     "test:update": "node --import ./test/support/setup.js --test --test-update-snapshots \"test/**/*.test.js\"",
     "build": "vite build"
   },
@@ -47,6 +47,7 @@
     "@changesets/cli": "^3.1.0",
     "@custom-elements-manifest/analyzer": "^0.8.4",
     "@lit-labs/ssr": "^3.1.6",
+    "c8": "^12.0.0",
     "husky": "^8.0.3",
     "standard": "^17.1.0",
     "vite": "^4.4.9"
