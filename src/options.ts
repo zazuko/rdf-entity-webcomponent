@@ -1,3 +1,4 @@
+import type { NamedNode, Term } from '@rdfjs/types'
 import { DEFAULT_LABEL_PROPERTIES } from './builder/entityBuilder.ts'
 import { ns } from './namespaces.ts'
 import rdf from './rdf-ext.ts'
@@ -16,6 +17,26 @@ export interface WebComponentOptions {
   maxLevel?: number
   showImages?: boolean
   simplifiedMode?: boolean
+  /** Properties to display first, as IRIs, prefixed names (e.g. `schema:name`) or RDF/JS terms */
+  propertyOrder?: Array<string | Term>
+}
+
+/**
+ * Turns an IRI or a prefixed name using one of the known prefixes
+ * (e.g. `schema:name`) into a named node. Terms are returned as they are.
+ */
+function toTerm (value: string | Term): Term {
+  if (typeof value !== 'string') {
+    return value
+  }
+  const iri = value.trim()
+  const separator = iri.indexOf(':')
+  const prefix = iri.slice(0, separator)
+  if (separator > 0 && Object.hasOwn(ns, prefix) && !iri.startsWith(`${prefix}://`)) {
+    const namespace = ns[prefix as keyof typeof ns] as unknown as (term: string) => NamedNode
+    return namespace(iri.slice(separator + 1))
+  }
+  return rdf.namedNode(iri)
 }
 
 function boolean (value: unknown, defaultValue: boolean): boolean {
@@ -42,6 +63,7 @@ function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderO
     maxLevel: webComponent.maxLevel ?? 3,
     showImages: boolean(webComponent.showImages, false),
     simplifiedMode: boolean(webComponent.simplifiedMode, false),
+    propertyOrder: (webComponent.propertyOrder ?? []).map(toTerm),
 
     // The following are specific properties not intended to be exposed by the Web component
     ignoreProperties: webComponent.simplifiedMode
@@ -55,4 +77,4 @@ function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderO
 
 const DEFAULT_BUILDER_OPTIONS = getBuilderOptions({})
 
-export { getBuilderOptions, DEFAULT_BUILDER_OPTIONS }
+export { getBuilderOptions, toTerm, DEFAULT_BUILDER_OPTIONS }

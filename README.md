@@ -50,3 +50,4 @@ See the [examples](./examples) folder for details
 | `highlightLanguage`  | `highlight-language`  |           | `Boolean` | false                    | Highlights literals matching prefered language                                                            |
 | `maxLevel`           | `max-level`           |           | `Number`  | 3                        | The maximum depth of the trees                                                                            |
 | `showImages`         | `show-images`         |           | `Boolean` | false                    | embeds images denoted by schema:image or foaf:img                                                         |
+| `propertyOrder`      | `property-order`      |           | `Array`   | []                       | Properties to display first, in this order (IRIs or prefixed names like `schema:name`, space-separated in the attribute) |

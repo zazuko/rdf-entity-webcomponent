@@ -66,6 +66,11 @@ export interface BuilderOptions {
   embedNamedNodes: boolean
   embedBlankNodes: boolean
   sortRows: boolean
+  /**
+   * Properties to display first, in this order.
+   * The other properties are displayed after them, in the default order.
+   */
+  propertyOrder?: Term[]
   maxLevel?: number
   preferredLanguages: string[]
   highlightLanguage?: string
