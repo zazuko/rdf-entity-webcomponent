@@ -27,6 +27,7 @@
   },
   "homepage": "https://github.com/zazuko/rdf-entity-webcomponent#readme",
   "dependencies": {
+    "@rdfjs/data-model": "^2.0.1",
     "@rdfjs/dataset": "^2.0.1",
     "@rdfjs/namespace": "^2.0.0",
     "@rdfjs/term-map": "^2.0.0",
@@ -41,7 +42,7 @@
     "src"
   ],
   "devDependencies": {
-    "@changesets/cli": "^2.26.2",
+    "@changesets/cli": "^3.1.0",
     "@custom-elements-manifest/analyzer": "^0.8.4",
     "@lit-labs/ssr": "^3.1.6",
     "c8": "^8.0.1",
@@ -56,5 +57,6 @@
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "packageManager": "pnpm@12.9.0"
 }
