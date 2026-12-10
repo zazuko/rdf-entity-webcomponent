@@ -74,6 +74,10 @@ export interface BuilderOptions {
   propertyOrder?: Term[]
   /** Render some literals as Markdown (disabled by default) */
   markdown?: FormatOptions
+  /** Render some literals as HTML (disabled by default) */
+  html?: FormatOptions
+  /** Render some literals as XML (disabled by default) */
+  xml?: FormatOptions
   maxLevel?: number
   preferredLanguages: string[]
   highlightLanguage?: string

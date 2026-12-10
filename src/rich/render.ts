@@ -75,6 +75,7 @@ function renderElement (tag: Tag, node: Extract<RichNode, { type: 'element' }>, 
   const title = node.attributes?.title
   switch (tag) {
     case 'p': return html`<p>${children}</p>`
+    case 'div': return html`<div>${children}</div>`
     case 'br': return html`<br>`
     case 'strong': return html`<strong>${children}</strong>`
     case 'em': return html`<em>${children}</em>`

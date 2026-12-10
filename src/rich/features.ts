@@ -1,5 +1,5 @@
 /**
- * The kinds of items that can be rendered in rich literals (Markdown, …).
+ * The kinds of items that can be rendered in rich literals (Markdown, HTML, XML).
  * Items that are not allowed are rendered as plain text.
  */
 export const FEATURES = [
@@ -28,7 +28,7 @@ export function isFeature (value: string): value is Feature {
 }
 
 export type Tag =
-  | 'p' | 'br' | 'strong' | 'em' | 'del' | 'a' | 'code' | 'pre'
+  | 'p' | 'div' | 'br' | 'strong' | 'em' | 'del' | 'a' | 'code' | 'pre'
   | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   | 'ul' | 'ol' | 'li' | 'blockquote' | 'img' | 'hr'
   | 'table' | 'thead' | 'tbody' | 'tr' | 'th' | 'td'
@@ -41,9 +41,10 @@ export type RichNode =
   | { type: 'text', value: string }
   | { type: 'element', tag: Tag, attributes?: { href?: string, src?: string, alt?: string, title?: string }, children: RichNode[] }
 
-/** The feature needed to render each tag (`p` is always allowed) */
+/** The feature needed to render each tag (`p` and `div` are always allowed) */
 export const FEATURE_OF_TAG: Record<Tag, Feature | undefined> = {
   p: undefined,
+  div: undefined,
   br: 'break',
   strong: 'strong',
   em: 'emphasis',

@@ -87,7 +87,15 @@ describe('rdf-entity', () => {
       renderMarkdown: 'render-markdown',
       markdownDatatypes: 'markdown-datatypes',
       markdownProperties: 'markdown-properties',
-      markdownFeatures: 'markdown-features'
+      markdownFeatures: 'markdown-features',
+      renderHtml: 'render-html',
+      htmlDatatypes: 'html-datatypes',
+      htmlProperties: 'html-properties',
+      htmlFeatures: 'html-features',
+      renderXml: 'render-xml',
+      xmlDatatypes: 'xml-datatypes',
+      xmlProperties: 'xml-properties',
+      xmlFeatures: 'xml-features'
     })
   })
 
@@ -167,6 +175,49 @@ describe('rdf-entity', () => {
       el.renderMarkdown = true
       el.technicalCues = true
       assert.match(renderToString(el.render()), /<strong>typed<\/strong>.*<span class="datatype">/)
+    })
+  })
+
+  describe('HTML and XML', () => {
+    const turtle = `
+      @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+      @prefix schema: <http://schema.org/> .
+      <http://example.org/a>
+        schema:description "<b>html</b><script>alert(1)</script>"^^rdf:HTML ;
+        schema:text "<x:em xmlns:x='http://www.w3.org/1999/xhtml'>xml</x:em>"^^rdf:XMLLiteral .`
+
+    it('are not rendered by default', () => {
+      const html = renderToString(element(turtle).render())
+      assert.doesNotMatch(html, /<strong>|<em>/)
+      assert.match(html, /&lt;b&gt;html&lt;\/b&gt;/)
+    })
+
+    it('render HTML literals', () => {
+      const el = element(turtle)
+      el.renderHtml = true
+      const html = renderToString(el.render())
+      assert.match(html, /<div class="rich html"><strong>html<\/strong><\/div>/)
+      assert.doesNotMatch(html, /<script/)
+    })
+
+    it('render XML literals', () => {
+      const el = element(turtle)
+      el.renderXml = true
+      assert.match(renderToString(el.render()), /<div class="rich xml"><em>xml<\/em><\/div>/)
+    })
+
+    it('render only the given features', () => {
+      const el = element(turtle)
+      el.renderHtml = true
+      el.htmlFeatures = ['emphasis']
+      assert.match(renderToString(el.render()), /<div class="rich html">html<\/div>/)
+    })
+
+    it('render the literals of the given properties', () => {
+      const el = element('<http://example.org/a> <http://schema.org/text> "<i>plain</i>" .')
+      el.renderHtml = true
+      el.htmlProperties = ['schema:text']
+      assert.match(renderToString(el.render()), /<em>plain<\/em>/)
     })
   })
 })

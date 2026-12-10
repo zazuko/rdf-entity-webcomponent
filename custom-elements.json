@@ -173,6 +173,86 @@
             },
             {
               "kind": "field",
+              "name": "renderHtml",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as HTML",
+              "attribute": "render-html"
+            },
+            {
+              "kind": "field",
+              "name": "htmlDatatypes",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as HTML (`*` for any datatype)",
+              "attribute": "html-datatypes"
+            },
+            {
+              "kind": "field",
+              "name": "htmlProperties",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as HTML",
+              "attribute": "html-properties"
+            },
+            {
+              "kind": "field",
+              "name": "htmlFeatures",
+              "privacy": "public",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of HTML items to render",
+              "attribute": "html-features"
+            },
+            {
+              "kind": "field",
+              "name": "renderXml",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as XML",
+              "attribute": "render-xml"
+            },
+            {
+              "kind": "field",
+              "name": "xmlDatatypes",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as XML (`*` for any datatype)",
+              "attribute": "xml-datatypes"
+            },
+            {
+              "kind": "field",
+              "name": "xmlProperties",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as XML",
+              "attribute": "xml-properties"
+            },
+            {
+              "kind": "field",
+              "name": "xmlFeatures",
+              "privacy": "public",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of XML items to render",
+              "attribute": "xml-features"
+            },
+            {
+              "kind": "field",
               "name": "_dataset",
               "type": {
                 "text": "DatasetCore | undefined"
@@ -334,6 +414,70 @@
               },
               "description": "Kinds of Markdown items to render",
               "fieldName": "markdownFeatures"
+            },
+            {
+              "name": "render-html",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as HTML",
+              "fieldName": "renderHtml"
+            },
+            {
+              "name": "html-datatypes",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as HTML (`*` for any datatype)",
+              "fieldName": "htmlDatatypes"
+            },
+            {
+              "name": "html-properties",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as HTML",
+              "fieldName": "htmlProperties"
+            },
+            {
+              "name": "html-features",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of HTML items to render",
+              "fieldName": "htmlFeatures"
+            },
+            {
+              "name": "render-xml",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as XML",
+              "fieldName": "renderXml"
+            },
+            {
+              "name": "xml-datatypes",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as XML (`*` for any datatype)",
+              "fieldName": "xmlDatatypes"
+            },
+            {
+              "name": "xml-properties",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as XML",
+              "fieldName": "xmlProperties"
+            },
+            {
+              "name": "xml-features",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of XML items to render",
+              "fieldName": "xmlFeatures"
             }
           ],
           "superclass": {

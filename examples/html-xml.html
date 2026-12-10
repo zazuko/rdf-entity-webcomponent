@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>HTML and XML</title>
+    <script type="module" src="/src/rdf-entity.ts"></script>
+</head>
+<body>
+<rdf-entity render-html render-xml
+            html-features="strong emphasis link break list heading">
+    <script type="text/turtle">
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+<http://example.org/rabbit>
+  schema:description """<h3>White Rabbit</h3>
+<p>A <b>white rabbit</b> with a <i>pocket watch</i>, see <a href="https://en.wikipedia.org/wiki/White_Rabbit">Wikipedia</a>.</p>
+<ul><li>Always late</li><li>Scripts are removed<script>alert('not run')</script></li></ul>"""^^rdf:HTML ;
+  schema:abstract """<p xmlns="http://www.w3.org/1999/xhtml">An <em>XML literal</em><br/>with a line break.</p>"""^^rdf:XMLLiteral .
+    </script>
+</rdf-entity>
+</body>
+</html>

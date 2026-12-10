@@ -2,6 +2,7 @@ import { html } from 'lit'
 import type { TemplateResult } from 'lit'
 import type { BuilderOptions, EntityModel, RenderContext, Row as RowModel } from '../types.ts'
 import { DEFAULT_FEATURES } from '../rich/features.ts'
+import { parseHtml, parseXml } from '../rich/html.ts'
 import { parseMarkdown } from '../rich/markdown.ts'
 import { renderRich } from '../rich/render.ts'
 
@@ -112,6 +113,12 @@ function Term (entity: EntityModel, options: RenderOptions, context: RenderConte
 
   if (entity.renderAs === 'Markdown') {
     return html`<div class="rich markdown">${renderRich(parseMarkdown(entity.term.value), options.markdown?.features ?? DEFAULT_FEATURES)}</div>`
+  }
+  if (entity.renderAs === 'HTML') {
+    return html`<div class="rich html">${renderRich(parseHtml(entity.term.value), options.html?.features ?? DEFAULT_FEATURES)}</div>`
+  }
+  if (entity.renderAs === 'XML') {
+    return html`<div class="rich xml">${renderRich(parseXml(entity.term.value), options.xml?.features ?? DEFAULT_FEATURES)}</div>`
   }
 
   function maybeLink (): string | undefined {

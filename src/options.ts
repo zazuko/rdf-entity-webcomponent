@@ -4,7 +4,7 @@ import { ns } from './namespaces.ts'
 import rdf from './rdf-ext.ts'
 import type { BuilderOptions } from './types.ts'
 import { DEFAULT_FEATURES, isFeature } from './rich/features.ts'
-import { DEFAULT_MARKDOWN_DATATYPES } from './rich/formats.ts'
+import { DEFAULT_HTML_DATATYPES, DEFAULT_MARKDOWN_DATATYPES, DEFAULT_XML_DATATYPES } from './rich/formats.ts'
 import type { FormatOptions } from './rich/formats.ts'
 
 /**
@@ -30,6 +30,22 @@ export interface WebComponentOptions {
   markdownProperties?: Array<string | Term>
   /** Kinds of Markdown items to render (see FEATURES) */
   markdownFeatures?: string[]
+  /** Render some literals as HTML */
+  renderHtml?: boolean
+  /** Datatypes of the literals to render as HTML (`*` for any datatype) */
+  htmlDatatypes?: Array<string | Term>
+  /** Properties whose literal values are rendered as HTML */
+  htmlProperties?: Array<string | Term>
+  /** Kinds of HTML elements to render (see FEATURES) */
+  htmlFeatures?: string[]
+  /** Render some literals as XML */
+  renderXml?: boolean
+  /** Datatypes of the literals to render as XML (`*` for any datatype) */
+  xmlDatatypes?: Array<string | Term>
+  /** Properties whose literal values are rendered as XML */
+  xmlProperties?: Array<string | Term>
+  /** Kinds of XML (XHTML) elements to render (see FEATURES) */
+  xmlFeatures?: string[]
 }
 
 /**
@@ -95,6 +111,10 @@ function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderO
     propertyOrder: (webComponent.propertyOrder ?? []).map(toTerm),
     markdown: formatOptions(webComponent.renderMarkdown, webComponent.markdownDatatypes,
       webComponent.markdownProperties, webComponent.markdownFeatures, DEFAULT_MARKDOWN_DATATYPES),
+    html: formatOptions(webComponent.renderHtml, webComponent.htmlDatatypes,
+      webComponent.htmlProperties, webComponent.htmlFeatures, DEFAULT_HTML_DATATYPES),
+    xml: formatOptions(webComponent.renderXml, webComponent.xmlDatatypes,
+      webComponent.xmlProperties, webComponent.xmlFeatures, DEFAULT_XML_DATATYPES),
 
     // The following are specific properties not intended to be exposed by the Web component
     ignoreProperties: webComponent.simplifiedMode
