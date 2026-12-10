@@ -1,9 +1,5 @@
-import { expect } from 'expect'
-import toMatchSnapshot from 'expect-mocha-snapshot'
-import { describe, it } from 'mocha'
+import { describe, it } from 'node:test'
 import { splitIfVocab } from '../../src/builder/utils.js'
-
-expect.extend({ toMatchSnapshot })
 
 const entities = [
   'https://example.org/people/',
@@ -12,9 +8,9 @@ const entities = [
 
 describe('utils', () => {
   for (const named of entities) {
-    it(`splitIfVocab ${named}`, function () {
+    it(`splitIfVocab ${named}`, (t) => {
       const result = splitIfVocab(named)
-      expect(result).toMatchSnapshot(this)
+      t.assert.snapshot(result)
     })
   }
 })

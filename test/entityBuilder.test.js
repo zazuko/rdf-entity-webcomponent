@@ -1,85 +1,10 @@
-import chai from 'chai'
-import schema from 'chai-json-schema'
-import { expect } from 'expect'
-import toMatchSnapshot from 'expect-mocha-snapshot'
-import { describe, it } from 'mocha'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 import rdf from '../src/rdf-ext.js'
 import { createEntity } from '../src/builder/entityBuilder.js'
 import { toClownface } from './support/serialization.js'
+import { assertEntity } from './support/assertEntity.js'
 import { battery } from './battery.js'
-
-expect.extend({ toMatchSnapshot })
-
-const assert = chai.assert
-
-chai.use(schema)
-
-const entitySchema = {
-  title: 'entity',
-  type: 'object',
-  properties: {
-    required: ['termType', 'label'],
-    termType: {
-      type: 'string', enum: ['BlankNode', 'NamedNode', 'Literal']
-    },
-    label: {
-      type: 'object',
-      required: ['value'],
-      properties: {
-        value: {
-          type: 'string'
-        },
-        property: {
-          type: 'object'
-        },
-        vocab: {
-          type: 'string'
-        },
-        language: {
-          type: 'string'
-        }
-      }
-    },
-    url: {
-      type: 'string'
-    },
-    term: {
-      type: 'object',
-      properties: {
-        value: {
-          type: 'string'
-        },
-        termType: {
-          type: 'string'
-        }
-      }
-    },
-    rows: {
-      type: 'array',
-      properties: {
-        title: 'row',
-        required: ['properties', 'values'],
-        properties: {
-          renderAs: {
-            type: 'string'
-          },
-          properties: {
-            type: 'array',
-            items: {
-              $ref: '#'
-            }
-          },
-          values: {
-            type: 'array',
-            items: {
-              $ref: '#'
-            }
-          }
-        }
-      }
-    }
-  }
-}
 
 describe('entityBuilder', () => {
   it('should be a function', () => {
@@ -91,7 +16,7 @@ describe('entityBuilder', () => {
     const cf = toClownface(data, rdf.namedNode('a'))
     const result = createEntity(cf)
 
-    assert.jsonSchema(result, entitySchema)
+    assertEntity(result)
   })
 
   it('embeds blank nodes', () => {
@@ -99,7 +24,7 @@ describe('entityBuilder', () => {
     const cf = toClownface(data, rdf.namedNode('a'))
     const result = createEntity(cf)
 
-    assert.jsonSchema(result, entitySchema)
+    assertEntity(result)
   })
 
   it('breaks circular references', () => {
@@ -107,26 +32,26 @@ describe('entityBuilder', () => {
     const cf = toClownface(data, rdf.blankNode('_:a'))
 
     const result = createEntity(cf)
-    assert.jsonSchema(result, entitySchema)
+    assertEntity(result)
   })
 })
 
 describe('default', () => {
   for (const [testName, [turtle, term]] of Object.entries(battery)) {
-    it(testName, function () {
+    it(testName, (t) => {
       const cf = toClownface(turtle, term)
       const result = createEntity(cf)
 
-      expect([turtle, term, result]).toMatchSnapshot(this)
+      t.assert.snapshot([turtle, term, result])
 
-      assert.jsonSchema(result, entitySchema)
+      assertEntity(result)
     })
   }
 })
 
 describe('ignore property', () => {
   for (const [testName, [turtle, term]] of Object.entries(battery)) {
-    it(testName, function () {
+    it(testName, (t) => {
       const cf = toClownface(turtle, term)
 
       const options = {
@@ -138,16 +63,16 @@ describe('ignore property', () => {
 
       const result = createEntity(cf, options)
 
-      expect([turtle, term, result]).toMatchSnapshot(this)
+      t.assert.snapshot([turtle, term, result])
 
-      assert.jsonSchema(result, entitySchema)
+      assertEntity(result)
     })
   }
 })
 
 describe('no grouping by value or property', () => {
   for (const [testName, [turtle, term]] of Object.entries(battery)) {
-    it(testName, function () {
+    it(testName, (t) => {
       const cf = toClownface(turtle, term)
 
       const options = {
@@ -159,14 +84,14 @@ describe('no grouping by value or property', () => {
 
       const result = createEntity(cf, options)
 
-      expect([turtle, term, result]).toMatchSnapshot(this)
+      t.assert.snapshot([turtle, term, result])
 
-      assert.jsonSchema(result, entitySchema)
+      assertEntity(result)
     })
   }
 })
 
-it('do not repeat with compactMode false', function () {
+it('do not repeat with compactMode false', (t) => {
   const data = `
 <a> <d> <e> ;
     <d> <e> .
@@ -185,10 +110,10 @@ it('do not repeat with compactMode false', function () {
 
   const result = createEntity(cf, options)
 
-  expect(result).toMatchSnapshot(this)
+  t.assert.snapshot(result)
 })
 
-it('do not repeat with compactMode true', function () {
+it('do not repeat with compactMode true', (t) => {
   const data = `
 <a> <d> <e> ;
     <d> <e> .
@@ -207,10 +132,10 @@ it('do not repeat with compactMode true', function () {
   }
   const result = createEntity(cf, options)
 
-  expect(result).toMatchSnapshot(this)
+  t.assert.snapshot(result)
 })
 
-it('fetch languages', function () {
+it('fetch languages', (t) => {
   const data = `
 <a> <http://schema.org/name> "Or me" ;
     <http://schema.org/name> "Me"@de .
@@ -222,10 +147,10 @@ it('fetch languages', function () {
     preferredLanguages: ['de', 'fr', 'it', 'en']
   }
   const result = createEntity(cf, options)
-  expect(result).toMatchSnapshot(this)
+  t.assert.snapshot(result)
 })
 
-it('show images foaf', function () {
+it('show images foaf', (t) => {
   const data = `
 <dog> <http://xmlns.com/foaf/0.1/img> <dogImg> .
 `
@@ -235,10 +160,10 @@ it('show images foaf', function () {
     showImages: true
   }
   const result = createEntity(cf, options)
-  expect(result).toMatchSnapshot(this)
+  t.assert.snapshot(result)
 })
 
-it('show images schema', function () {
+it('show images schema', (t) => {
   const data = `
 <cat> <http://schema.org/image> <catImg> .
 `
@@ -248,5 +173,5 @@ it('show images schema', function () {
     showImages: true
   }
   const result = createEntity(cf, options)
-  expect(result).toMatchSnapshot(this)
+  t.assert.snapshot(result)
 })
