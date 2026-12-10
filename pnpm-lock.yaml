@@ -209,6 +209,9 @@ importers:
       eslint:
         specifier: ^10.16.0
         version: 10.16.0(supports-color@7.2.0)
+      husky:
+        specifier: ^9.1.7
+        version: 9.1.7
       neostandard:
         specifier: ^0.14.2
         version: 0.14.2(eslint@10.16.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.4.5)
@@ -1258,6 +1261,11 @@ packages:
 
   human-id@4.2.2:
     resolution: {integrity: sha512-Z+8unD6em/MJwyrkWQ2M3wygRGI1+MztbutiNwk1DCuEPXOZRWGjtcMPZYP1exY9iNZMhd7ZOSMQSo9WYtiQRw==}
+    hasBin: true
+
+  husky@9.1.7:
+    resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
+    engines: {node: '>=18'}
     hasBin: true
 
   ieee754@1.2.1:
@@ -2873,6 +2881,8 @@ snapshots:
   html-escaper@2.0.2: {}
 
   human-id@4.2.2: {}
+
+  husky@9.1.7: {}
 
   ieee754@1.2.1: {}
 
