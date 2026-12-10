@@ -107,3 +107,7 @@ pnpm test:update  # update the test snapshots
 pnpm build        # browser bundle and compiled package in dist/
 pnpm changeset    # describe a change for the next release
 ```
+
+## License
+
+[Apache 2.0](./LICENSE)

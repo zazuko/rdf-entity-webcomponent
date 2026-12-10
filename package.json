@@ -39,7 +39,7 @@
     "url": "git+https://github.com/zazuko/rdf-entity-webcomponent.git"
   },
   "author": "Zazuko GmbH",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/zazuko/rdf-entity-webcomponent/issues"
   },
