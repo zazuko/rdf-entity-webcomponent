@@ -2,5 +2,5 @@ import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
 
 export default [
   { ignores: resolveIgnoresFromGitignore() },
-  ...neostandard()
+  ...neostandard({ ts: true })
 ]

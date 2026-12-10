@@ -1,11 +1,11 @@
 import http from 'http'
 import { Parser } from 'n3'
-import { EntityList } from '../src/components/EntityList.js'
-import { RdfEntity } from '../src/rdf-entity.js'
+import { EntityList } from '../src/components/EntityList.ts'
+import { RdfEntity } from '../src/rdf-entity.ts'
 import {
   render as renderWebComponent
 } from '@lit-labs/ssr/lib/render-with-global-dom-shim.js'
-import rdf from '../src/rdf-ext.js'
+import rdf from '../src/rdf-ext.ts'
 
 const turtle = `@prefix schema: <http://schema.org/> .
 <http://tbbt.ld/john> a schema:Person ;

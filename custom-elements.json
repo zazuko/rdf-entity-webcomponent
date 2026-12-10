@@ -4,36 +4,246 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/rdf-entity.js",
+      "path": "src/rdf-entity.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "Displays an RDF dataset as a list of entities.\n\nThe dataset is either given with the `dataset` property,\nor as Turtle in a `<script type=\"text/turtle\">` child element.",
           "name": "RdfEntity",
           "members": [
             {
               "kind": "field",
-              "name": "styles",
-              "static": true,
-              "default": "css` :host { --border: #d1d1d1; --metadata: #4f4f4f; } .entities { display: flex; flex-direction: column; gap: 20px; border-right: 1px solid var(--border); } .entity { display: flex; flex-direction: column; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); } .entity-header > div { margin: 10px; } .rows { display: flex; flex-direction: column; } /* Alternate highlighting */ .rows > :nth-child(1n) { border-top: 1px solid var(--border); } /* Alternate highlighting */ .rows > :nth-child(2n) { border-top: 1px solid var(--border); background: rgba(0, 0, 0, 0.01); } .rows > .row { display: flex; flex-direction: row; justify-content: space-around; } .row > .property { align-self: flex-start; width: 35%; word-break: break-all; margin-left: 1%; margin-right: 1rem; margin-top: 1rem; margin-bottom: 1rem; } /* Values */ .row > .value { wrap-option: wrap; width: 65%; word-break: break-all; margin-left: 1rem; margin-right: auto; margin-top: 1rem; margin-bottom: 1rem; } ul { display: flex; flex-direction: column; list-style: none; gap: 5px; justify-content: center; padding-left: 5px; } ol { display: flex; flex-direction: column; gap: 5px; justify-content: center; padding-left: 5px; } div .bring-down { color: var(--metadata); } .vocab { color: var(--metadata); font-size: 0.7rem; } .vocab::after { content: ':'; } .language { color: var(--metadata); font-size: 0.7rem; margin-left: 4px; } .datatype { color: var(--metadata); font-size: 0.5rem; margin-left: 4px; } .img-container { margin-left: auto; margin-right: auto; } .img-container img { max-width: 200px; } `"
+              "name": "term",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The IRI of the entity to display first",
+              "attribute": "term"
             },
             {
               "kind": "field",
-              "name": "properties",
-              "static": true,
-              "readonly": true
+              "name": "technicalCues",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Display information such as languages or datatypes",
+              "attribute": "technical-cues"
             },
             {
               "kind": "field",
-              "name": "dataset"
+              "name": "compactMode",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Group repeated properties or values for a compact visualization",
+              "attribute": "compact-mode"
             },
             {
               "kind": "field",
-              "name": "terms"
+              "name": "preferredLanguages",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The languages to use for labels, by priority",
+              "attribute": "preferred-languages"
             },
             {
-              "kind": "method",
-              "name": "render"
+              "kind": "field",
+              "name": "embedNamedNodes",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Recursively embeds any named node positioned as an object",
+              "attribute": "embed-named-nodes"
+            },
+            {
+              "kind": "field",
+              "name": "embedBlankNodes",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Recursively embeds any blank node positioned as an object",
+              "attribute": "embed-blank-nodes"
+            },
+            {
+              "kind": "field",
+              "name": "embedLists",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Display RDF lists as ordered lists",
+              "attribute": "embed-lists"
+            },
+            {
+              "kind": "field",
+              "name": "highlightLanguage",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Highlights literals matching the preferred language",
+              "attribute": "highlight-language"
+            },
+            {
+              "kind": "field",
+              "name": "maxLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The maximum depth of the trees",
+              "attribute": "max-level"
+            },
+            {
+              "kind": "field",
+              "name": "showImages",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Embeds images denoted by schema:image or foaf:img",
+              "attribute": "show-images"
+            },
+            {
+              "kind": "field",
+              "name": "simplifiedMode",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides types and labels from the rows",
+              "attribute": "simplified-mode"
+            },
+            {
+              "kind": "field",
+              "name": "_dataset",
+              "type": {
+                "text": "DatasetCore | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "_terms",
+              "type": {
+                "text": "Term[] | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "dataset",
+              "privacy": "public",
+              "type": {
+                "text": "any"
+              },
+              "description": "An RDF/JS dataset.\n\nNote: this shadows `HTMLElement.dataset`, so the getter is typed as `any`\nto stay compatible with `HTMLElement`; the setter expects a `DatasetCore`."
+            },
+            {
+              "kind": "field",
+              "name": "terms",
+              "privacy": "public",
+              "type": {
+                "text": "Term[] | undefined"
+              },
+              "description": "The terms of the entities to display first"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "term",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The IRI of the entity to display first",
+              "fieldName": "term"
+            },
+            {
+              "name": "technical-cues",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Display information such as languages or datatypes",
+              "fieldName": "technicalCues"
+            },
+            {
+              "name": "compact-mode",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Group repeated properties or values for a compact visualization",
+              "fieldName": "compactMode"
+            },
+            {
+              "name": "preferred-languages",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The languages to use for labels, by priority",
+              "fieldName": "preferredLanguages"
+            },
+            {
+              "name": "embed-named-nodes",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Recursively embeds any named node positioned as an object",
+              "fieldName": "embedNamedNodes"
+            },
+            {
+              "name": "embed-blank-nodes",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Recursively embeds any blank node positioned as an object",
+              "fieldName": "embedBlankNodes"
+            },
+            {
+              "name": "embed-lists",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Display RDF lists as ordered lists",
+              "fieldName": "embedLists"
+            },
+            {
+              "name": "highlight-language",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Highlights literals matching the preferred language",
+              "fieldName": "highlightLanguage"
+            },
+            {
+              "name": "max-level",
+              "type": {
+                "text": "number"
+              },
+              "description": "The maximum depth of the trees",
+              "fieldName": "maxLevel"
+            },
+            {
+              "name": "show-images",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Embeds images denoted by schema:image or foaf:img",
+              "fieldName": "showImages"
+            },
+            {
+              "name": "simplified-mode",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Hides types and labels from the rows",
+              "fieldName": "simplifiedMode"
             }
           ],
           "superclass": {
@@ -50,7 +260,7 @@
           "name": "RdfEntity",
           "declaration": {
             "name": "RdfEntity",
-            "module": "src/rdf-entity.js"
+            "module": "src/rdf-entity.ts"
           }
         },
         {
@@ -58,7 +268,7 @@
           "name": "rdf-entity",
           "declaration": {
             "name": "RdfEntity",
-            "module": "src/rdf-entity.js"
+            "module": "src/rdf-entity.ts"
           }
         }
       ]

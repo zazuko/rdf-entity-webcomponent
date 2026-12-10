@@ -1,8 +1,24 @@
-import { DEFAULT_LABEL_PROPERTIES } from '../src/builder/entityBuilder.js'
-import { ns } from './namespaces.js'
-import rdf from './rdf-ext.js'
+import { DEFAULT_LABEL_PROPERTIES } from './builder/entityBuilder.ts'
+import { ns } from './namespaces.ts'
+import rdf from './rdf-ext.ts'
+import type { BuilderOptions } from './types.ts'
 
-function boolean (value, defaultValue) {
+/**
+ * The options exposed by the web component.
+ */
+export interface WebComponentOptions {
+  technicalCues?: boolean
+  compactMode?: boolean
+  preferredLanguages?: string[]
+  embedLists?: boolean
+  embedNamedNodes?: boolean
+  embedBlankNodes?: boolean
+  maxLevel?: number
+  showImages?: boolean
+  simplifiedMode?: boolean
+}
+
+function boolean (value: unknown, defaultValue: boolean): boolean {
   if (value === undefined) {
     return defaultValue
   } else {
@@ -10,7 +26,7 @@ function boolean (value, defaultValue) {
   }
 }
 
-function getBuilderOptions (webComponent) {
+function getBuilderOptions (webComponent: WebComponentOptions): Partial<BuilderOptions> {
   const preferredLanguages = webComponent.preferredLanguages ??
     ['en', 'fr', 'de', 'it']
   const highlightLanguage = preferredLanguages.length > 0
