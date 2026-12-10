@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Markdown</title>
+    <script type="module" src="/src/rdf-entity.ts"></script>
+</head>
+<body>
+<h2>Default features</h2>
+<rdf-entity render-markdown markdown-properties="schema:description">
+    <script type="text/turtle">
+@prefix schema: <http://schema.org/> .
+<http://example.org/rabbit> schema:name "White Rabbit" ;
+  schema:description """A **white rabbit** with a _pocket watch_, see [Wikipedia](https://en.wikipedia.org/wiki/White_Rabbit).
+Always late!
+
+- strikethrough, ~~lists~~ and `code` are displayed as text by default
+- <b>raw HTML</b> is displayed as text""" .
+    </script>
+</rdf-entity>
+
+<h2>All features, for any datatype</h2>
+<rdf-entity render-markdown markdown-datatypes="*"
+            markdown-features="strong emphasis strikethrough link break code codeblock heading list blockquote image table rule">
+    <script type="text/turtle">
+@prefix schema: <http://schema.org/> .
+<http://example.org/rabbit> schema:description """### Schedule
+
+| When | What |
+|------|------|
+| Morning | ~~Sleep~~ Run |
+
+> I'm late!
+
+1. Wake up
+2. Drink tea
+
+```
+late = true
+```
+
+![rabbit](https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Alice_par_John_Tenniel_02.png/120px-Alice_par_John_Tenniel_02.png)""" .
+    </script>
+</rdf-entity>
+</body>
+</html>

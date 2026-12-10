@@ -59,6 +59,7 @@
     "@types/rdfjs__term-set": "^2.0.9",
     "clownface": "^2.0.3",
     "lit": "^3.3.3",
+    "marked": "^18.4.1",
     "n3": "^2.13.12"
   },
   "files": [

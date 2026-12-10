@@ -83,7 +83,11 @@ describe('rdf-entity', () => {
       maxLevel: 'max-level',
       showImages: 'show-images',
       simplifiedMode: 'simplified-mode',
-      propertyOrder: 'property-order'
+      propertyOrder: 'property-order',
+      renderMarkdown: 'render-markdown',
+      markdownDatatypes: 'markdown-datatypes',
+      markdownProperties: 'markdown-properties',
+      markdownFeatures: 'markdown-features'
     })
   })
 
@@ -109,6 +113,60 @@ describe('rdf-entity', () => {
       assert.deepEqual(rowProperties(), ['about', 'description', 'name'])
       el.propertyOrder = ['schema:name', 'http://schema.org/description']
       assert.deepEqual(rowProperties(), ['name', 'description', 'about'])
+    })
+  })
+
+  describe('Markdown', () => {
+    const turtle = `
+      @prefix schema: <http://schema.org/> .
+      <http://example.org/a>
+        schema:description "**typed**"^^<https://www.iana.org/assignments/media-types/text/markdown> ;
+        schema:text "**plain**" .`
+
+    it('is not rendered by default', () => {
+      const html = renderToString(element(turtle).render())
+      assert.match(html, /\*\*typed\*\*/)
+      assert.doesNotMatch(html, /<strong>/)
+    })
+
+    it('renders literals with a Markdown datatype', () => {
+      const el = element(turtle)
+      el.renderMarkdown = true
+      const html = renderToString(el.render())
+      assert.match(html, /<div class="rich markdown"><p><strong>typed<\/strong><\/p><\/div>/)
+      assert.match(html, /\*\*plain\*\*/)
+    })
+
+    it('renders the literals of the given properties', () => {
+      const el = element(turtle)
+      el.renderMarkdown = true
+      el.markdownProperties = ['schema:text']
+      assert.match(renderToString(el.render()), /<strong>plain<\/strong>/)
+    })
+
+    it('renders literals of any datatype with *', () => {
+      const el = element(turtle)
+      el.renderMarkdown = true
+      el.markdownDatatypes = ['*']
+      const html = renderToString(el.render())
+      assert.match(html, /<strong>typed<\/strong>/)
+      assert.match(html, /<strong>plain<\/strong>/)
+    })
+
+    it('renders only the given features', () => {
+      const el = element(turtle)
+      el.renderMarkdown = true
+      el.markdownFeatures = ['emphasis']
+      const html = renderToString(el.render())
+      assert.doesNotMatch(html, /<strong>/)
+      assert.match(html, /<div class="rich markdown"><p>typed<\/p><\/div>/)
+    })
+
+    it('keeps the technical cues', () => {
+      const el = element(turtle)
+      el.renderMarkdown = true
+      el.technicalCues = true
+      assert.match(renderToString(el.render()), /<strong>typed<\/strong>.*<span class="datatype">/)
     })
   })
 })

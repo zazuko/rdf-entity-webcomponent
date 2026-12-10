@@ -133,6 +133,46 @@
             },
             {
               "kind": "field",
+              "name": "renderMarkdown",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as Markdown",
+              "attribute": "render-markdown"
+            },
+            {
+              "kind": "field",
+              "name": "markdownDatatypes",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as Markdown (`*` for any datatype)",
+              "attribute": "markdown-datatypes"
+            },
+            {
+              "kind": "field",
+              "name": "markdownProperties",
+              "privacy": "public",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as Markdown",
+              "attribute": "markdown-properties"
+            },
+            {
+              "kind": "field",
+              "name": "markdownFeatures",
+              "privacy": "public",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of Markdown items to render",
+              "attribute": "markdown-features"
+            },
+            {
+              "kind": "field",
               "name": "_dataset",
               "type": {
                 "text": "DatasetCore | undefined"
@@ -262,6 +302,38 @@
               },
               "description": "Properties to display first, in this order (IRIs, prefixed names or RDF/JS terms)",
               "fieldName": "propertyOrder"
+            },
+            {
+              "name": "render-markdown",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Render some literals as Markdown",
+              "fieldName": "renderMarkdown"
+            },
+            {
+              "name": "markdown-datatypes",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Datatypes of the literals to render as Markdown (`*` for any datatype)",
+              "fieldName": "markdownDatatypes"
+            },
+            {
+              "name": "markdown-properties",
+              "type": {
+                "text": "Array<string | Term> | undefined"
+              },
+              "description": "Properties whose literal values are rendered as Markdown",
+              "fieldName": "markdownProperties"
+            },
+            {
+              "name": "markdown-features",
+              "type": {
+                "text": "string[] | undefined"
+              },
+              "description": "Kinds of Markdown items to render",
+              "fieldName": "markdownFeatures"
             }
           ],
           "superclass": {

@@ -1,6 +1,9 @@
 import { html } from 'lit'
 import type { TemplateResult } from 'lit'
 import type { BuilderOptions, EntityModel, RenderContext, Row as RowModel } from '../types.ts'
+import { DEFAULT_FEATURES } from '../rich/features.ts'
+import { parseMarkdown } from '../rich/markdown.ts'
+import { renderRich } from '../rich/render.ts'
 
 type RenderOptions = Partial<BuilderOptions>
 
@@ -105,6 +108,10 @@ function Term (entity: EntityModel, options: RenderOptions, context: RenderConte
     return html`
         <div class="img-container"><img alt="${entity.term.value}"
                                         src="${entity.term.value}"></div>`
+  }
+
+  if (entity.renderAs === 'Markdown') {
+    return html`<div class="rich markdown">${renderRich(parseMarkdown(entity.term.value), options.markdown?.features ?? DEFAULT_FEATURES)}</div>`
   }
 
   function maybeLink (): string | undefined {

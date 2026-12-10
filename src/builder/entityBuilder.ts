@@ -8,6 +8,7 @@ import { getLabel } from './labels.ts'
 import { sortRows } from './sort.ts'
 import { getTypes } from './types.ts'
 import { predicates } from './utils.ts'
+import { matchesFormat } from '../rich/formats.ts'
 
 const DEFAULT_LABEL_PROPERTIES: Term[] = [
   ns.foaf.name, ns.skos.prefLabel, ns.schema.name, ns.rdfs.label]
@@ -34,6 +35,9 @@ const defaultOptions: BuilderOptions = {
             return 'Image'
           }
         }
+      }
+      if (matchesFormat(cf.term, context.incomingProperty, options.markdown)) {
+        return 'Markdown'
       }
     }
     return undefined
