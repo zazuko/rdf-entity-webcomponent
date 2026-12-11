@@ -5,6 +5,7 @@ import { DEFAULT_FEATURES } from '../rich/features.ts'
 import { parseHtml, parseXml } from '../rich/html.ts'
 import { parseMarkdown } from '../rich/markdown.ts'
 import { renderRich } from '../rich/render.ts'
+import { isSafeLink } from '../url.ts'
 
 type RenderOptions = Partial<BuilderOptions>
 
@@ -128,7 +129,8 @@ function Term (entity: EntityModel, options: RenderOptions, context: RenderConte
     if (context.anchorFor.has(entity.term)) {
       return `#${context.anchorFor.get(entity.term)}`
     }
-    if (entity.term.termType === 'NamedNode') {
+    // Only the IRIs with a safe scheme are links: `javascript:…` is a valid IRI
+    if (entity.term.termType === 'NamedNode' && isSafeLink(entity.term.value)) {
       return entity.term.value
     }
     return undefined
@@ -138,6 +140,8 @@ function Term (entity: EntityModel, options: RenderOptions, context: RenderConte
   if (link) {
     return html`<a href="${link}"
                    title="${entity.term.value}">${entity.label.value}</a>`
+  } else if (entity.term.termType === 'NamedNode') {
+    return html`<span title="${entity.term.value}">${entity.label.value}</span>`
   } else {
     return html`${entity.label.value}`
   }

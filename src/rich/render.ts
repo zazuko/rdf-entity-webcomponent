@@ -3,24 +3,7 @@ import type { TemplateResult } from 'lit'
 import { ifDefined } from 'lit/directives/if-defined.js'
 import { FEATURE_OF_TAG } from './features.ts'
 import type { Feature, RichNode, Tag } from './features.ts'
-
-const LINK_PROTOCOLS = ['http:', 'https:', 'mailto:']
-const IMAGE_PROTOCOLS = ['http:', 'https:']
-
-/**
- * Returns the URL if it is absolute and uses one of the given protocols.
- */
-function safeUrl (value: string | undefined, protocols: string[]): string | undefined {
-  if (!value) {
-    return undefined
-  }
-  try {
-    const url = new URL(value)
-    return protocols.includes(url.protocol) ? url.href : undefined
-  } catch {
-    return undefined
-  }
-}
+import { IMAGE_PROTOCOLS, LINK_PROTOCOLS, safeUrl } from '../url.ts'
 
 type Rendered = TemplateResult | string | typeof nothing | Rendered[]
 
