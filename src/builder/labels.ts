@@ -5,15 +5,23 @@ import { splitIfVocab } from './utils.ts'
 
 type LabelOptions = Pick<BuilderOptions, 'labelProperties' | 'preferredLanguages' | 'highlightLanguage' | 'externalLabels'>
 
+/**
+ * The languages to look for a label in, by priority: the highlight language,
+ * then the preferred languages, and then any language.
+ */
+function labelLanguages (options: LabelOptions): string[] {
+  const languages = [
+    ...(options.highlightLanguage ? [options.highlightLanguage] : []),
+    ...(options.preferredLanguages ?? [])
+  ]
+  return [...new Set(languages), '*']
+}
+
 function getWithLang (cf: AnyPointer, options: LabelOptions): Label | undefined {
-  let highlightLanguage = options.highlightLanguage ? [options.highlightLanguage] : undefined
-  if (!highlightLanguage) {
-    highlightLanguage = options.preferredLanguages ?? []
-  }
+  const language = labelLanguages(options)
 
   for (const property of options.labelProperties) {
-    const terms = cf.out(property,
-      { language: [...highlightLanguage, '*'] }).terms
+    const terms = cf.out(property, { language }).terms
     if (terms.length) {
       const language = terms[0].termType === 'Literal' ? terms[0].language : undefined
       return {
@@ -48,15 +56,7 @@ function getLabel (cf: GraphPointer<Term>, options: LabelOptions): Label {
   }
 
   if (options.externalLabels) {
-    const externalLabelLang = options.preferredLanguages
-      ? getWithLang(
-        options.externalLabels.node(term), options)
-      : undefined
-    if (externalLabelLang) {
-      return externalLabelLang
-    }
-    const externalLabel = getWithLang(options.externalLabels.node(term),
-      options)
+    const externalLabel = getWithLang(options.externalLabels.node(term), options)
     if (externalLabel) {
       return externalLabel
     }
