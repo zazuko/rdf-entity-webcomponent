@@ -36,12 +36,36 @@ describe('getLabel', () => {
     assert.ok(ns.schema.name.equals(getLabel(cf, options).property ?? null))
   })
 
-  it('prefers the highlight language, then any language', () => {
+  it('prefers the highlight language, then the preferred languages', () => {
     const cf = toClownface(`
       <http://example.org/a> <http://schema.org/name> "Hallo"@de, "Hello"@en .`, a)
     assert.equal(getLabel(cf, { ...options, highlightLanguage: 'de' }).value, 'Hallo')
     assert.equal(getLabel(cf, { ...options, highlightLanguage: 'en' }).value, 'Hello')
-    assert.ok(['de', 'en'].includes(getLabel(cf, { ...options, highlightLanguage: 'it' }).language ?? ''))
+    // `it` has no label: the preferred language, `en`, comes next
+    assert.equal(getLabel(cf, { ...options, highlightLanguage: 'it' }).value, 'Hello')
+  })
+
+  it('follows the order of the preferred languages after the highlight language', () => {
+    const cf = toClownface(`
+      <http://example.org/a> <http://schema.org/name> "Hello"@en, "Bonjour"@fr, "Ciao"@it .`, a)
+    const preferredLanguages = ['de', 'fr', 'it', 'en']
+    assert.equal(getLabel(cf, { ...options, preferredLanguages, highlightLanguage: 'de' }).value, 'Bonjour')
+    assert.equal(getLabel(cf, { ...options, preferredLanguages, highlightLanguage: 'it' }).value, 'Ciao')
+  })
+
+  it('uses any language when none of the languages has a label', () => {
+    const cf = toClownface('<http://example.org/a> <http://schema.org/name> "Hej"@sv .', a)
+    assert.deepEqual(getLabel(cf, { ...options, highlightLanguage: 'de' }), {
+      property: ns.schema.name,
+      language: 'sv',
+      value: 'Hej'
+    })
+  })
+
+  it('matches a regional label with its language', () => {
+    const cf = toClownface(`
+      <http://example.org/a> <http://schema.org/name> "Hello"@en, "Grüezi"@de-CH .`, a)
+    assert.equal(getLabel(cf, { ...options, highlightLanguage: 'de' }).value, 'Grüezi')
   })
 
   it('uses the preferred languages without a highlight language', () => {
@@ -49,6 +73,19 @@ describe('getLabel', () => {
       <http://example.org/a> <http://schema.org/name> "Bonjour"@fr, "Hello"@en .`, a)
     assert.equal(getLabel(cf, { ...options, preferredLanguages: ['fr', 'en'] }).value, 'Bonjour')
     assert.equal(getLabel(cf, { ...options, preferredLanguages: ['en', 'fr'] }).value, 'Hello')
+  })
+
+  it('follows the languages in external labels too', () => {
+    const cf = toClownface('<http://example.org/a> <http://example.org/p> "x" .', a)
+    const externalLabels = toClownface(`
+      <http://example.org/a> <http://schema.org/name> "Hello"@en, "Bonjour"@fr .`, a)
+    const label = getLabel(cf, {
+      ...options,
+      preferredLanguages: ['de', 'fr', 'en'],
+      highlightLanguage: 'de',
+      externalLabels: rdf.clownface({ dataset: externalLabels.dataset })
+    })
+    assert.equal(label.value, 'Bonjour')
   })
 
   it('looks up labels in external labels', () => {

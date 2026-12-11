@@ -77,6 +77,7 @@ See [examples/static.ts](./examples/static.ts) (`node examples/static.ts`).
 | `renderMarkdown`, `renderHtml`, `renderXml` | `render-markdown`, `render-html`, `render-xml` | `Boolean` | `false` | Render some literals as Markdown, HTML or XML (see below) |
 
 Labels come from `foaf:name`, `skos:prefLabel`, `schema:name` or `rdfs:label` (in this order), otherwise from the end of the IRI.
+For each of these properties, the label is in the first preferred language that has one (a label in `de-CH` matches `de`), and otherwise in any language.
 
 ### Property order
 
