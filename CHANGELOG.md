@@ -1,5 +1,12 @@
 # @zazuko/rdf-entity-webcomponent
 
+## 0.8.1
+
+### Patch Changes
+
+- 93f00eb: Follow the order of the preferred languages for the labels: a label that is not in the highlight language is now in the next preferred language that has one, before any other language.
+  It was in any language, whatever the preferred languages.
+
 ## 0.8.0
 
 ### Minor Changes
