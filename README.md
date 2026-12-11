@@ -79,6 +79,8 @@ See [examples/static.ts](./examples/static.ts) (`node examples/static.ts`).
 Labels come from `foaf:name`, `skos:prefLabel`, `schema:name` or `rdfs:label` (in this order), otherwise from the end of the IRI.
 For each of these properties, the label is in the first preferred language that has one (a label in `de-CH` matches `de`), and otherwise in any language.
 
+Named nodes link to their entity when it is displayed, and otherwise to their IRI if it uses `http`, `https` or `mailto`, or is relative. IRIs with other schemes, such as `javascript:`, are displayed as text.
+
 ### Property order
 
 Properties not listed keep the default order: `rdf:type` first, then the others sorted by IRI.

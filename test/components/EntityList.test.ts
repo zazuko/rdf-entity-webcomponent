@@ -23,6 +23,33 @@ describe('EntityList', () => {
     assert.match(html, /<a href="http:\/\/example.org\/elsewhere" title="http:\/\/example.org\/elsewhere">elsewhere<\/a>/)
   })
 
+  it('links IRIs with a mailto scheme', () => {
+    const html = renderTurtle('<http://example.org/a> <http://example.org/p> <mailto:alice@example.org> .')
+    assert.match(html, /<a href="mailto:alice@example.org" title="mailto:alice@example.org">/)
+  })
+
+  it('does not link IRIs with an unsafe scheme, whatever their case', () => {
+    for (const iri of ['javascript:alert(document.domain)', 'JavaScript:alert(1)', 'data:text/html,x', 'urn:isbn:0451450523']) {
+      const html = renderTurtle(`<http://example.org/a> <http://example.org/p> <${iri}> .`)
+      assert.doesNotMatch(html, /href="(?!#|http:\/\/example\.org\/)/, iri)
+      assert.ok(html.includes(`<span title="${iri}">`), iri)
+    }
+  })
+
+  it('does not link properties with an unsafe scheme', () => {
+    const html = renderTurtle('<http://example.org/a> <javascript:alert(1)> "x" .')
+    assert.doesNotMatch(html, /href="(?!#|http:\/\/example\.org\/)/)
+    assert.ok(html.includes('<span title="javascript:alert(1)">'))
+  })
+
+  it('links subjects with an unsafe scheme to their anchor only', () => {
+    const html = renderTurtle(`
+      <http://example.org/a> <http://example.org/p> <javascript:alert(1)> .
+      <javascript:alert(1)> <http://example.org/p> "x" .`)
+    assert.doesNotMatch(html, /href="(?!#|http:\/\/example\.org\/)/)
+    assert.ok(html.includes('<a href="#javascript:alert(1)"'))
+  })
+
   it('gives blank nodes generated anchors', () => {
     const html = renderTurtle('_:x <http://example.org/p> "x" .')
     assert.match(html, /<div id="blank-1"/)
